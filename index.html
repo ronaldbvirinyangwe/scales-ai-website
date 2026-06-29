@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<link rel="manifest" href="/site.webmanifest" />
+  <title>Scales AI — Intelligence for Africa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep:    #0C0C14;
+      --bg-surface: #141421;
+      --bg-card:    #1C1C2C;
+      --bg-light:   #F0F0F8;
+      --bg-ice:     #FAFAFF;
+      --chrome-1:   #3A3A58;
+      --chrome-2:   #6060A0;
+      --chrome-3:   #9090C8;
+      --chrome-4:   #B8B8DC;
+      --chrome-5:   #D8D8EE;
+      --text-bright:#F0F0FC;
+      --text-mid:   #9090B8;
+      --text-dim:   #5A5A80;
+      --text-dark:  #1A1A28;
+      --text-body:  #44445A;
+      --accent:     #8888F0;
+      --accent-dim: #4444A0;
+      --ff-display: 'Syne', sans-serif;
+      --ff-body:    'Outfit', sans-serif;
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--bg-deep);
+      color: var(--text-bright);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(12,12,20,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 0.5px solid rgba(144,144,200,0.12);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+    }
+
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-bright);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-logo .logo-mark {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      background: var(--chrome-2);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .logo-mark svg { width: 16px; height: 16px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--chrome-4); }
+
+    .nav-cta {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bg-deep);
+      background: var(--chrome-4);
+      border: none;
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-cta:hover { background: var(--text-bright); }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 120px 5% 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(96,96,160,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96,96,160,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 20%; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(100,100,200,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 820px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--chrome-3);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 0.5px solid var(--chrome-1);
+      background: rgba(96,96,160,0.1);
+      padding: 5px 14px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--chrome-3);
+    }
+
+    .hero-h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(40px, 7vw, 78px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--text-bright);
+      margin-bottom: 24px;
+    }
+
+    .hero-h1 .chrome-word {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--chrome-3);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: var(--ff-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--bg-deep);
+      background: var(--chrome-4);
+      border: none;
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary:hover {
+      background: var(--text-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      font-family: var(--ff-body);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--chrome-4);
+      background: transparent;
+      border: 0.5px solid var(--chrome-1);
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--chrome-3);
+      color: var(--text-bright);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 0.5px solid rgba(96,96,160,0.2);
+      animation: fadeUp 0.9s 0.3s ease both;
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: var(--ff-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-bright);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── PROJECTS ─────────────────────────────────────── */
+    #projects {
+      padding: 100px 5%;
+      background: var(--bg-surface);
+      position: relative;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--chrome-2);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: var(--text-bright);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-mid);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+
+    .project-card:hover {
+      border-color: var(--chrome-3);
+      transform: translateY(-3px);
+    }
+
+    .project-card.featured {
+      border-color: var(--chrome-2);
+      grid-column: span 1;
+    }
+
+    .card-corner {
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle at top right, rgba(96,96,160,0.18), transparent 70%);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--chrome-3);
+      background: rgba(96,96,160,0.12);
+      border: 0.5px solid var(--chrome-1);
+      padding: 4px 10px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+
+    .card-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: rgba(96,96,160,0.15);
+      border: 0.5px solid var(--chrome-1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .card-icon svg { width: 22px; height: 22px; }
+
+    .card-name {
+      font-family: var(--ff-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-bright);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--chrome-3);
+      text-decoration: none;
+      transition: color 0.2s, gap 0.2s;
+    }
+
+    .card-link:hover { color: var(--text-bright); gap: 10px; }
+
+    .card-soon .card-link { color: var(--text-dim); cursor: default; }
+    .card-soon { opacity: 0.65; }
+
+    /* ── MISSION ──────────────────────────────────────── */
+    #mission {
+      padding: 100px 5%;
+      background: var(--bg-deep);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .mission-lines {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 45%;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 30px,
+        rgba(96,96,160,0.04) 30px,
+        rgba(96,96,160,0.04) 31px
+      );
+      pointer-events: none;
+    }
+
+    .mission-text p {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-top: 20px;
+    }
+
+    .mission-values {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .value-item {
+      background: var(--bg-card);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: border-color 0.3s;
+    }
+
+    .value-item:hover { border-color: var(--chrome-3); }
+
+    .value-num {
+      font-family: var(--ff-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--chrome-2);
+      letter-spacing: 0.1em;
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .value-title {
+      font-family: var(--ff-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 6px;
+    }
+
+    .value-body {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ── CONTACT ──────────────────────────────────────── */
+    #contact {
+      padding: 100px 5%;
+      background: var(--bg-surface);
+      text-align: center;
+    }
+
+    #contact .section-sub {
+      margin: 0 auto 40px;
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      background: var(--bg-deep);
+      border-top: 0.5px solid rgba(96,96,160,0.15);
+      padding: 48px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--ff-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--chrome-3); }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 28px; }
+      .mission-inner { grid-template-columns: 1fr; gap: 48px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#hero" class="nav-logo">
+
+      Scales AI
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="#mission">Mission</a></li>
+         <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+  </nav>
+
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        African AI Company
+      </div>
+
+      <h1 class="hero-h1">
+        We build<br />
+        <span class="chrome-word">intelligence</span><br />
+        that scales.
+      </h1>
+
+      <p class="hero-sub">
+        Scales AI is an African technology company building purposeful AI products — for education, for industry, and for the future.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">Explore our projects</a>
+        <a href="#mission" class="btn-ghost">Our mission</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Active projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">Africa</div>
+          <div class="stat-label">Built for</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2025</div>
+          <div class="stat-label">Founded</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-eyebrow">What we're building</div>
+    <h2 class="section-title">Our projects</h2>
+    <p class="section-sub">From education to enterprise, every product we build is designed to solve real African challenges with intelligent technology.</p>
+
+    <div class="projects-grid">
+
+      <!-- Chikoro AI -->
+      <div class="project-card featured">
+        <div class="card-corner"></div>
+        <div class="card-tag">Education · Live</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 3L20 7.5V11C20 15.5 16.5 19.5 11 21C5.5 19.5 2 15.5 2 11V7.5L11 3Z" stroke="#9090C8" stroke-width="1.3" fill="none"/>
+            <path d="M7 11L10 14L15 9" stroke="#9090C8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="card-name">Chikoro AI</div>
+        <p class="card-desc">An AI-powered learning platform built for African students. Chikoro delivers personalised education, curriculum-aligned content, and intelligent tutoring in a way that works for our context.</p>
+        <a href="https://www.chikoro-ai.com" class="card-link">
+          Learn more
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Scales AI -->
+      <div class="project-card">
+        <div class="card-corner"></div>
+        <div class="card-tag">Platform · Live</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="11" cy="11" r="8" stroke="#9090C8" stroke-width="1.3"/>
+            <path d="M11 3V11L15 15" stroke="#9090C8" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-name">Scales AI</div>
+        <p class="card-desc">Our core AI platform powering intelligent automation and insight tools for businesses across Africa. Built to scale with your organisation, however big or small.</p>
+        <a href="#" class="card-link">
+          Learn more
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Coming soon -->
+      <div class="project-card card-soon">
+        <div class="card-corner"></div>
+        <div class="card-tag">Coming soon</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 4V11H18" stroke="#5A5A80" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="11" cy="11" r="8" stroke="#5A5A80" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="card-name">Scales Health</div>
+        <p class="card-desc">Something new is in the works. We are constantly exploring new problems worth solving — stay close for what comes next.</p>
+        <span class="card-link">In development</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- MISSION -->
+  <section id="mission">
+    <div class="mission-lines"></div>
+    <div class="mission-inner">
+
+      <div class="mission-text">
+        <div class="section-eyebrow">Why we exist</div>
+        <h2 class="section-title">Built for here.<br/>Built for now.</h2>
+        <p>Africa is not a market to be served by tools designed elsewhere. It is a continent with its own context, languages, challenges, and extraordinary potential. We build AI from inside that reality.</p>
+        <p>Scales AI is founded on the belief that transformative technology should be accessible to everyone — not as an afterthought, but as the starting point.</p>
+      </div>
+
+      <div class="mission-values">
+        <div class="value-item">
+          <div class="value-num">01</div>
+          <div>
+            <div class="value-title">Context first</div>
+            <p class="value-body">Every product starts with a deep understanding of the African context — our infrastructure, our languages, our pace of life.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">02</div>
+          <div>
+            <div class="value-title">Accessible by design</div>
+            <p class="value-body">World-class AI should not be a privilege. We build for low-bandwidth environments, diverse devices, and varied literacy levels.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">03</div>
+          <div>
+            <div class="value-title">Long-term thinking</div>
+            <p class="value-body">We are not chasing trends. We are building infrastructure — tools that will still matter in ten, twenty, thirty years.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-eyebrow">Get in touch</div>
+    <h2 class="section-title">Let's talk</h2>
+    <p class="section-sub">Whether you want to partner with us, use our products, or just follow what we're building — we'd love to hear from you.</p>
+    <div class="contact-actions">
+      <a href="mailto:hello@scalesai.online" class="btn-primary">hello@scalesai.online</a>
+      <a href="#projects" class="btn-ghost">View our work</a>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-brand">Scales AI</div>
+      <div class="footer-copy">© 2026 Scales AI. Building African intelligence.</div>
+    </div>
+
+    <ul class="footer-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── 1. SCROLL PROGRESS BAR ───────────────────────── */
+    const bar = document.createElement('div');
+    Object.assign(bar.style, {
+      position: 'fixed', top: '0', left: '0',
+      height: '2px', width: '0%',
+      background: 'linear-gradient(90deg, #3A3A70, #9090C8, #D8D8EE)',
+      zIndex: '9999', transition: 'width 0.08s linear',
+      pointerEvents: 'none',
+    });
+    document.body.appendChild(bar);
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+
+
+    /* ── 2. CUSTOM CURSOR ─────────────────────────────── */
+    const dot  = document.createElement('div');
+    const ring = document.createElement('div');
+    Object.assign(dot.style, {
+      position: 'fixed', width: '6px', height: '6px',
+      borderRadius: '50%', background: '#B8B8DC',
+      pointerEvents: 'none', zIndex: '9998',
+      transform: 'translate(-50%,-50%)',
+    });
+    Object.assign(ring.style, {
+      position: 'fixed', width: '28px', height: '28px',
+      borderRadius: '50%', border: '1px solid rgba(144,144,200,0.45)',
+      pointerEvents: 'none', zIndex: '9997',
+      transform: 'translate(-50%,-50%)',
+      transition: 'width 0.2s, height 0.2s, border-color 0.2s',
+    });
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    let mx = -99, my = -99, rx = -99, ry = -99;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+
+    (function lagRing() {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(lagRing);
+    })();
+
+    document.querySelectorAll('a, button, .project-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.width = ring.style.height = '46px'; ring.style.borderColor = 'rgba(144,144,200,0.9)'; });
+      el.addEventListener('mouseleave', () => { ring.style.width = ring.style.height = '28px'; ring.style.borderColor = 'rgba(144,144,200,0.45)'; });
+    });
+
+
+    /* ── 3. HERO CONSTELLATION CANVAS ────────────────── */
+    const hero   = document.getElementById('hero');
+    const canvas = document.createElement('canvas');
+    Object.assign(canvas.style, {
+      position: 'absolute', inset: '0',
+      width: '100%', height: '100%',
+      pointerEvents: 'none', zIndex: '0', opacity: '0.55',
+    });
+    hero.insertBefore(canvas, hero.firstChild);
+    const c = canvas.getContext('2d');
+    let W, H, mouse = { x: -999, y: -999 };
+
+    function resize() { W = canvas.width = hero.offsetWidth; H = canvas.height = hero.offsetHeight; }
+    resize(); window.addEventListener('resize', resize);
+    hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+
+    const pts = Array.from({ length: 75 }, () => ({
+      x: Math.random() * (typeof W !== 'undefined' ? W : 800),
+      y: Math.random() * (typeof H !== 'undefined' ? H : 600),
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.5 + 0.5,
+    }));
+
+    (function draw() {
+      c.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const md = Math.sqrt(dx * dx + dy * dy);
+        if (md < 130) { p.x += (dx / md) * 1.4; p.y += (dy / md) * 1.4; }
+        c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(144,144,200,0.85)'; c.fill();
+      }
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 110) {
+            c.beginPath(); c.moveTo(pts[i].x, pts[i].y); c.lineTo(pts[j].x, pts[j].y);
+            c.strokeStyle = `rgba(96,96,160,${(1 - d / 110) * 0.38})`;
+            c.lineWidth = 0.5; c.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+
+
+    /* ── 4. STAT COUNTER ANIMATION ───────────────────── */
+    const statObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const raw  = el.textContent.trim();
+        const num  = parseInt(raw.match(/\d+/)?.[0]);
+        if (!isNaN(num)) {
+          const suffix = raw.replace(/^\d+/, '');
+          const t0 = performance.now();
+          (function tick(now) {
+            const p = Math.min((now - t0) / 1400, 1);
+            const e = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(e * num) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          })(t0);
+        }
+        statObs.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.stat-num').forEach(el => statObs.observe(el));
+
+
+    /* ── 5. ACHIEVEMENT TOASTS ────────────────────────── */
+    const unlocks = {
+      projects: { icon: '◈', label: 'Projects discovered', xp: '+50 XP' },
+      mission:  { icon: '◎', label: 'Mission accessed',    xp: '+75 XP' },
+      contact:  { icon: '◉', label: 'Signal sent',          xp: '+25 XP' },
+    };
+    let queue = [], busy = false;
+
+    function nextToast() {
+      if (!queue.length) { busy = false; return; }
+      busy = true;
+      const d = queue.shift();
+      const t = document.createElement('div');
+      t.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="font-size:20px;color:#9090C8;flex-shrink:0;">${d.icon}</div>
+          <div style="flex:1;">
+            <div style="font-size:10px;letter-spacing:0.13em;color:#5050A0;text-transform:uppercase;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:2px;">Achievement unlocked</div>
+            <div style="font-size:13px;color:#E0E0F0;font-family:'Outfit',sans-serif;font-weight:500;">${d.label}</div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:#7878C0;font-family:'Syne',sans-serif;padding-left:8px;">${d.xp}</div>
+        </div>`;
+      Object.assign(t.style, {
+        position: 'fixed', bottom: '24px', right: '24px',
+        background: 'rgba(14,14,22,0.96)',
+        border: '0.5px solid #3A3A58',
+        borderLeft: '2px solid #6060A0',
+        borderRadius: '10px',
+        padding: '13px 16px',
+        zIndex: '9999', maxWidth: '290px',
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
+        transform: 'translateY(80px) scale(0.95)',
+        opacity: '0',
+        transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease',
+      });
+      document.body.appendChild(t);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        t.style.transform = 'translateY(0) scale(1)'; t.style.opacity = '1';
+      }));
+      setTimeout(() => {
+        t.style.transform = 'translateY(60px) scale(0.95)'; t.style.opacity = '0';
+        setTimeout(() => { t.remove(); nextToast(); }, 380);
+      }, 3200);
+    }
+
+    function toast(d) { queue.push(d); if (!busy) nextToast(); }
+
+    const sectObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && unlocks[e.target.id]) {
+          toast(unlocks[e.target.id]); sectObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    Object.keys(unlocks).forEach(id => { const el = document.getElementById(id); if (el) sectObs.observe(el); });
+
+    setTimeout(() => toast({ icon: '◆', label: 'System initialised', xp: 'Welcome' }), 900);
+
+
+    /* ── 6. CARD 3D TILT ─────────────────────────────── */
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.style.transformStyle = 'preserve-3d';
+      card.style.willChange = 'transform';
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transition = 'transform 0.06s ease-out, border-color 0.3s';
+        card.style.transform  = `translateY(-3px) rotateX(${-y * 9}deg) rotateY(${x * 9}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 0.5s ease-out, border-color 0.3s';
+        card.style.transform  = 'translateY(0) rotateX(0) rotateY(0)';
+      });
+    });
+
+
+    /* ── 7. MAGNETIC BUTTONS ─────────────────────────── */
+    document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width  / 2) * 0.3;
+        const y = (e.clientY - r.top  - r.height / 2) * 0.3;
+        btn.style.transition = 'transform 0.1s ease-out, background 0.2s, color 0.2s';
+        btn.style.transform  = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transition = 'transform 0.5s cubic-bezier(0.34,1.56,0.64,1), background 0.2s, color 0.2s';
+        btn.style.transform  = 'translate(0,0)';
+      });
+    });
+
+
+    /* ── 8. CLICK RIPPLE ─────────────────────────────── */
+    const rStyle = document.createElement('style');
+    rStyle.textContent = `@keyframes ripple { to { transform:scale(1); opacity:0; } }`;
+    document.head.appendChild(rStyle);
+
+    document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta').forEach(btn => {
+      if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
+      btn.style.overflow = 'hidden';
+      btn.addEventListener('click', e => {
+        const r = btn.getBoundingClientRect();
+        const sz = Math.max(r.width, r.height) * 2;
+        const sp = document.createElement('span');
+        Object.assign(sp.style, {
+          position: 'absolute', borderRadius: '50%',
+          width: sz + 'px', height: sz + 'px',
+          background: 'rgba(255,255,255,0.14)',
+          left: (e.clientX - r.left - sz / 2) + 'px',
+          top:  (e.clientY - r.top  - sz / 2) + 'px',
+          transform: 'scale(0)',
+          animation: 'ripple 0.6s ease-out forwards',
+          pointerEvents: 'none',
+        });
+        btn.appendChild(sp);
+        setTimeout(() => sp.remove(), 600);
+      });
+    });
+
+
+    /* ── 9. LOGO GLITCH ──────────────────────────────── */
+    const gStyle = document.createElement('style');
+    gStyle.textContent = `
+      @keyframes glitch {
+        0%  { text-shadow: none; }
+        25% { text-shadow: -2px 0 #6060A0; letter-spacing: 0.08em; }
+        50% { text-shadow:  2px 0 #B8B8DC; letter-spacing: 0.03em; }
+        75% { text-shadow: -1px 0 #6060A0; letter-spacing: 0.07em; }
+        100%{ text-shadow: none; letter-spacing: 0.05em; }
+      }
+      .glitching { animation: glitch 0.35s steps(2) forwards; }
+    `;
+    document.head.appendChild(gStyle);
+    const logo = document.querySelector('.nav-logo');
+    if (logo) {
+      logo.addEventListener('mouseenter', () => {
+        logo.classList.add('glitching');
+        setTimeout(() => logo.classList.remove('glitching'), 350);
+      });
+    }
+
+
+    /* ── 10. SECTION REVEAL ON SCROLL ────────────────── */
+    const fadeStyle = document.createElement('style');
+    fadeStyle.textContent = `
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+    `;
+    document.head.appendChild(fadeStyle);
+
+    document.querySelectorAll('.project-card, .value-item, .section-eyebrow, .section-title, .section-sub').forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i * 0.06) + 's';
+    });
+
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  })();
+  </script>
+
+</body>
+</html>

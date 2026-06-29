@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<link rel="manifest" href="/site.webmanifest" />
+  <title>Projects — Scales AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-deep:    #0C0C14;
+      --bg-surface: #141421;
+      --bg-card:    #1C1C2C;
+      --bg-light:   #F0F0F8;
+      --chrome-1:   #3A3A58;
+      --chrome-2:   #6060A0;
+      --chrome-3:   #9090C8;
+      --chrome-4:   #B8B8DC;
+      --chrome-5:   #D8D8EE;
+      --text-bright:#F0F0FC;
+      --text-mid:   #9090B8;
+      --text-dim:   #5A5A80;
+      --text-dark:  #1A1A28;
+      --accent:     #8888F0;
+      --ff-display: 'Syne', sans-serif;
+      --ff-body:    'Outfit', sans-serif;
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); background: var(--bg-deep); color: var(--text-bright); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(12,12,20,0.88); backdrop-filter: blur(16px);
+      border-bottom: 0.5px solid rgba(144,144,200,0.12);
+      height: 60px; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 5%;
+    }
+    .nav-logo {
+  font-family: var(--ff-display); 
+  font-size: 17px; 
+  font-weight: 800;
+  color: var(--text-bright); 
+  text-decoration: none; 
+  letter-spacing: 0.05em;
+  display: flex; 
+  align-items: center; 
+  gap: 9px;
+  user-select: none;
+}
+
+/* The wrapper container for the logo image/mark */
+.logo-mark {
+  width: 28px; 
+  height: 28px; 
+  border-radius: 7px; 
+  background: var(--chrome-2);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  overflow: hidden; /* Ensures the image doesn't bleed past the border radius */
+}
+
+/* Ensures the logo image fits perfectly inside the mark wrapper */
+.logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Prevents image distortion */
+  display: block;
+}
+
+/* Glitch Animation Styles triggered by JavaScript */
+@keyframes glitch {
+  0% {
+    text-shadow: none;
+  }
+  25% {
+    text-shadow: -2px 0 var(--chrome-2);
+    letter-spacing: 0.08em;
+  }
+  50% {
+    text-shadow: 2px 0 var(--chrome-4);
+    letter-spacing: 0.03em;
+  }
+  75% {
+    text-shadow: -1px 0 var(--chrome-2);
+  }
+  100% {
+    text-shadow: none;
+    letter-spacing: 0.05em;
+  }
+}
+
+.glitching {
+  animation: glitch 0.35s steps(2) forwards;
+}
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--text-mid); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--chrome-4); }
+    .nav-cta {
+      font-family: var(--ff-body); font-size: 13px; font-weight: 500;
+      color: var(--bg-deep); background: var(--chrome-4); border: none;
+      padding: 8px 20px; border-radius: var(--radius-sm); cursor: pointer;
+      text-decoration: none; transition: background 0.2s; letter-spacing: 0.02em;
+    }
+    .nav-cta:hover { background: var(--text-bright); }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 140px 5% 80px;
+      background: var(--bg-deep);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(96,96,160,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96,96,160,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 60% 100% at 20% 50%, black, transparent);
+    }
+    .page-hero-inner { position: relative; max-width: 680px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 500; color: var(--chrome-3);
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 0.5px solid var(--chrome-1); background: rgba(96,96,160,0.1);
+      padding: 5px 14px; border-radius: 30px; margin-bottom: 24px;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--chrome-3); }
+    .page-h1 {
+      font-family: var(--ff-display); font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800; line-height: 1.06; letter-spacing: -0.03em;
+      color: var(--text-bright); margin-bottom: 20px;
+    }
+    .page-h1 .outline { color: transparent; -webkit-text-stroke: 1px var(--chrome-3); }
+    .page-sub { font-size: 17px; font-weight: 300; color: var(--text-mid); line-height: 1.7; max-width: 520px; }
+
+    /* PROJECT FEATURED BLOCKS */
+    .project-block {
+      padding: 80px 5%;
+      position: relative;
+    }
+    .project-block:nth-child(odd) { background: var(--bg-surface); }
+    .project-block:nth-child(even) { background: var(--bg-deep); }
+
+    .proj-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .proj-inner.reverse { direction: rtl; }
+    .proj-inner.reverse > * { direction: ltr; }
+
+    .proj-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--chrome-3);
+      background: rgba(96,96,160,0.12); border: 0.5px solid var(--chrome-1);
+      padding: 5px 12px; border-radius: 30px; margin-bottom: 20px;
+    }
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #5AE68A;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .proj-name {
+      font-family: var(--ff-display); font-size: clamp(28px, 4vw, 46px);
+      font-weight: 800; letter-spacing: -0.02em;
+      color: var(--text-bright); margin-bottom: 16px;
+    }
+    .proj-desc {
+      font-size: 15px; font-weight: 300; color: var(--text-mid);
+      line-height: 1.8; margin-bottom: 32px;
+    }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px; color: var(--text-mid); line-height: 1.5;
+    }
+    .feature-list li::before {
+      content: ''; width: 16px; height: 16px; border-radius: 50%;
+      border: 1px solid var(--chrome-2); background: rgba(96,96,160,0.15);
+      flex-shrink: 0; margin-top: 1px;
+      background-image: radial-gradient(circle, var(--chrome-3) 2px, transparent 2px);
+      background-position: center; background-repeat: no-repeat;
+    }
+    .btn-primary {
+      font-family: var(--ff-body); font-size: 14px; font-weight: 500;
+      color: var(--bg-deep); background: var(--chrome-4); border: none;
+      padding: 13px 28px; border-radius: var(--radius-sm); cursor: pointer;
+      text-decoration: none; transition: all 0.2s; letter-spacing: 0.02em;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--text-bright); transform: translateY(-1px); }
+    .btn-ghost {
+      font-family: var(--ff-body); font-size: 14px; font-weight: 400;
+      color: var(--chrome-4); background: transparent;
+      border: 0.5px solid var(--chrome-1); padding: 13px 28px;
+      border-radius: var(--radius-sm); cursor: pointer;
+      text-decoration: none; transition: all 0.2s;
+      display: inline-block; margin-left: 12px;
+    }
+    .btn-ghost:hover { border-color: var(--chrome-3); color: var(--text-bright); }
+
+    /* PROJECT VISUAL CARD */
+    .proj-visual {
+      background: var(--bg-card);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      aspect-ratio: 4/3;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .proj-visual::before {
+      content: '';
+      position: absolute; top: 0; right: 0; width: 200px; height: 200px;
+      background: radial-gradient(circle at top right, rgba(96,96,160,0.15), transparent 70%);
+    }
+    .visual-header { display: flex; align-items: center; gap: 12px; }
+    .visual-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(96,96,160,0.2); border: 0.5px solid var(--chrome-1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .visual-title { font-family: var(--ff-display); font-size: 18px; font-weight: 700; color: var(--text-bright); }
+    .visual-sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+    .visual-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .vstat {
+      background: rgba(96,96,160,0.08); border: 0.5px solid var(--chrome-1);
+      border-radius: 8px; padding: 12px 14px;
+    }
+    .vstat-num { font-family: var(--ff-display); font-size: 22px; font-weight: 700; color: var(--chrome-4); }
+    .vstat-label { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
+    .visual-bar { }
+    .bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-bottom: 6px; }
+    .bar-track { height: 4px; background: var(--chrome-1); border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--chrome-2), var(--chrome-4)); }
+
+    /* PIPELINE */
+    .pipeline { padding: 80px 5%; background: var(--bg-surface); }
+    .pipeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 48px; }
+    .pipe-card {
+      background: var(--bg-card); border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-md); padding: 24px; position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .pipe-card:hover { border-color: var(--chrome-2); transform: translateY(-2px); }
+    .pipe-tag {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-dim);
+      border: 0.5px solid var(--chrome-1); padding: 3px 9px;
+      border-radius: 20px; display: inline-block; margin-bottom: 16px;
+    }
+    .pipe-name { font-family: var(--ff-display); font-size: 17px; font-weight: 700; color: var(--text-bright); margin-bottom: 8px; }
+    .pipe-desc { font-size: 13px; font-weight: 300; color: var(--text-mid); line-height: 1.6; }
+    .pipe-progress { margin-top: 20px; }
+
+    /* CTA STRIP */
+    .cta-strip {
+      padding: 80px 5%; background: var(--bg-deep); text-align: center;
+      border-top: 0.5px solid rgba(96,96,160,0.15);
+    }
+    .cta-strip h2 {
+      font-family: var(--ff-display); font-size: clamp(24px, 4vw, 40px);
+      font-weight: 700; color: var(--text-bright); letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .cta-strip p { font-size: 16px; font-weight: 300; color: var(--text-mid); margin-bottom: 36px; }
+    .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg-deep); border-top: 0.5px solid rgba(96,96,160,0.15);
+      padding: 48px 5%; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-brand { font-family: var(--ff-display); font-size: 15px; font-weight: 700; color: var(--text-bright); letter-spacing: 0.04em; }
+    .footer-copy { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+    .footer-links { display: flex; gap: 28px; list-style: none; }
+    .footer-links a { font-size: 13px; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--chrome-3); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .proj-inner, .proj-inner.reverse { grid-template-columns: 1fr; direction: ltr; gap: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+   
+      Scales AI
+    </a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="index.html#mission">Mission</a></li>
+         <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+  </nav>
+
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-inner">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>What we're building</div>
+      <h1 class="page-h1">Our <span class="outline">projects</span></h1>
+      <p class="page-sub">From AI-powered classrooms to enterprise intelligence platforms — every product we ship is designed around African reality, not adapted from elsewhere.</p>
+    </div>
+  </section>
+
+
+  <!-- CHIKORO AI -->
+  <section class="project-block" id="chikoro">
+    <div class="proj-inner">
+      <div class="proj-text">
+        <div class="proj-badge"><span class="status-dot"></span>Live · Education</div>
+        <h2 class="proj-name">Chikoro AI</h2>
+        <p class="proj-desc">An AI-powered learning platform built for African students. Chikoro delivers personalised tutoring, curriculum-aligned content, and adaptive assessments that work in the real conditions of African classrooms — low bandwidth, shared devices, and multilingual learners.</p>
+        <ul class="feature-list">
+          <li>Personalised AI tutoring aligned to ZIMSEC, CAPS and Cambridge curricula</li>
+          <li>Works offline and on low-bandwidth connections</li>
+          <li>Supports local languages alongside English</li>
+          <li>Live progress dashboards for teachers and parents</li>
+          <li>Adaptive assessments that identify learning gaps early</li>
+          <li>Safe, ad-free environment designed for young learners</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Get early access</a>
+        <a href="https://youtu.be/hzwuUKD5ZLo?si=LCDPUy93Eu1f9yol" class="btn-ghost">View demo</a>
+      </div>
+      <div class="proj-visual">
+        <div class="visual-header">
+          <div class="visual-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2L18 6.5V10C18 14.5 14.5 18.5 10 20C5.5 18.5 2 14.5 2 10V6.5L10 2Z" stroke="#9090C8" stroke-width="1.2" fill="none"/>
+              <path d="M6 10L9 13L14 8" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="visual-title">Chikoro AI</div>
+            <div class="visual-sub">Student dashboard</div>
+          </div>
+        </div>
+        <div class="visual-stats">
+          <div class="vstat"><div class="vstat-num">94%</div><div class="vstat-label">Lesson completion</div></div>
+          <div class="vstat"><div class="vstat-num">3.2×</div><div class="vstat-label">Learning speed</div></div>
+          <div class="vstat"><div class="vstat-num">12</div><div class="vstat-label">Subjects covered</div></div>
+          <div class="vstat"><div class="vstat-num">5</div><div class="vstat-label">Languages</div></div>
+        </div>
+        <div class="visual-bar">
+          <div class="bar-label"><span>Overall progress</span><span>78%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SCALES AI PLATFORM -->
+  <section class="project-block" id="platform">
+    <div class="proj-inner reverse">
+      <div class="proj-text">
+        <div class="proj-badge"><span class="status-dot"></span>Live · Enterprise</div>
+        <h2 class="proj-name">Scales AI Platform</h2>
+        <p class="proj-desc">Our core AI platform for African businesses. Scales AI gives organisations the tools to automate workflows, surface meaningful insights from their data, and integrate intelligent automation — without needing a team of ML engineers to do it.</p>
+        <ul class="feature-list">
+          <li>No-code AI workflow builder for business automation</li>
+          <li>Data insights dashboards built for African market context</li>
+          <li>REST API for developers to integrate into existing systems</li>
+          <li>Pre-trained models fine-tuned on African business data</li>
+          <li>USSD and WhatsApp integration for broad reach</li>
+          <li>On-premise deployment options for regulated industries</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Request access</a>
+        <a href="documentation.html" class="btn-ghost">Read docs</a>
+      </div>
+      <div class="proj-visual">
+        <div class="visual-header">
+          <div class="visual-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="7" stroke="#9090C8" stroke-width="1.2"/>
+              <path d="M10 3V10L14 14" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="visual-title">Scales Platform</div>
+            <div class="visual-sub">Analytics overview</div>
+          </div>
+        </div>
+        <div class="visual-stats">
+          <div class="vstat"><div class="vstat-num">99.8%</div><div class="vstat-label">Uptime SLA</div></div>
+          <div class="vstat"><div class="vstat-num">&lt;80ms</div><div class="vstat-label">API response</div></div>
+          <div class="vstat"><div class="vstat-num">40+</div><div class="vstat-label">Integrations</div></div>
+          <div class="vstat"><div class="vstat-num">SOC 2</div><div class="vstat-label">Compliant</div></div>
+        </div>
+        <div class="visual-bar">
+          <div class="bar-label"><span>Automation coverage</span><span>63%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:63%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PIPELINE -->
+  <section class="pipeline" id="pipeline">
+    <div class="eyebrow" style="margin-bottom:14px;"><span class="eyebrow-dot" style="background:var(--text-dim);"></span>What's next</div>
+    <h2 style="font-family:var(--ff-display);font-size:clamp(24px,3.5vw,38px);font-weight:700;color:var(--text-bright);letter-spacing:-0.02em;margin-bottom:10px;">The pipeline</h2>
+    <p style="font-size:15px;font-weight:300;color:var(--text-mid);max-width:480px;line-height:1.7;">We are always working on the next problem worth solving. Here is what is coming.</p>
+    <div class="pipeline-grid">
+      <div class="pipe-card">
+        <div class="pipe-tag">Research</div>
+        <div class="pipe-name">Indaba LLM</div>
+        <p class="pipe-desc">A large language model trained on African languages, dialects, and cultural context. Built to understand the continent, not just translate it.</p>
+        <div class="pipe-progress">
+          <div class="bar-label"><span>Research phase</span><span>35%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:35%;"></div></div>
+        </div>
+      </div>
+      <div class="pipe-card">
+        <div class="pipe-tag">In development</div>
+        <div class="pipe-name">Scales Health</div>
+        <p class="pipe-desc">AI-assisted clinical decision support for African healthcare workers. Bringing diagnostic intelligence to under-resourced clinics and community health workers.</p>
+        <div class="pipe-progress">
+          <div class="bar-label"><span>Development</span><span>20%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:20%;"></div></div>
+        </div>
+      </div>
+      <div class="pipe-card">
+        <div class="pipe-tag">Ideation</div>
+        <div class="pipe-name">AgriScale</div>
+        <p class="pipe-desc">Precision agriculture intelligence for smallholder farmers. Soil analysis, crop recommendations, and weather-informed planting guidance — via SMS.</p>
+        <div class="pipe-progress">
+          <div class="bar-label"><span>Ideation</span><span>10%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:10%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <h2>Interested in working with us?</h2>
+    <p>Whether you are a school, a business, or a developer — we want to hear from you.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn-primary">Get in touch</a>
+      <a href="mission.html" class="btn-ghost">Our mission</a>
+    </div>
+  </div>
+
+
+  <footer>
+    <div>
+      <div class="footer-brand">Scales AI</div>
+      <div class="footer-copy">© 2026 Scales AI. Building African intelligence.</div>
+    </div>
+     <ul class="footer-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+  </footer>
+
+  <script>
+  (function () {
+    const bar = document.createElement('div');
+    Object.assign(bar.style, { position:'fixed',top:'0',left:'0',height:'2px',width:'0%',background:'linear-gradient(90deg,#3A3A70,#9090C8,#D8D8EE)',zIndex:'9999',transition:'width 0.08s linear',pointerEvents:'none' });
+    document.body.appendChild(bar);
+    window.addEventListener('scroll', () => { bar.style.width = (window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100)+'%'; }, { passive:true });
+
+    const dot=document.createElement('div'), ring=document.createElement('div');
+    Object.assign(dot.style,{position:'fixed',width:'6px',height:'6px',borderRadius:'50%',background:'#B8B8DC',pointerEvents:'none',zIndex:'9998',transform:'translate(-50%,-50%)'});
+    Object.assign(ring.style,{position:'fixed',width:'28px',height:'28px',borderRadius:'50%',border:'1px solid rgba(144,144,200,0.45)',pointerEvents:'none',zIndex:'9997',transform:'translate(-50%,-50%)',transition:'width 0.2s,height 0.2s,border-color 0.2s'});
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    let mx=-99,my=-99,rx=-99,ry=-99;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+    (function l(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(l);})();
+    document.querySelectorAll('a,button,.proj-visual,.pipe-card').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ring.style.width=ring.style.height='44px';ring.style.borderColor='rgba(144,144,200,0.85)';});
+      el.addEventListener('mouseleave',()=>{ring.style.width=ring.style.height='28px';ring.style.borderColor='rgba(144,144,200,0.45)';});
+    });
+
+    let queue=[],busy=false;
+    function nextToast(){
+      if(!queue.length){busy=false;return;}busy=true;
+      const d=queue.shift(),t=document.createElement('div');
+      t.innerHTML=`<div style="display:flex;align-items:center;gap:12px;"><div style="font-size:20px;color:#9090C8;flex-shrink:0;">${d.icon}</div><div style="flex:1;"><div style="font-size:10px;letter-spacing:0.13em;color:#5050A0;text-transform:uppercase;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:2px;">Achievement unlocked</div><div style="font-size:13px;color:#E0E0F0;font-family:'Outfit',sans-serif;font-weight:500;">${d.label}</div></div><div style="font-size:12px;font-weight:600;color:#7878C0;font-family:'Syne',sans-serif;padding-left:8px;">${d.xp}</div></div>`;
+      Object.assign(t.style,{position:'fixed',bottom:'24px',right:'24px',background:'rgba(14,14,22,0.96)',border:'0.5px solid #3A3A58',borderLeft:'2px solid #6060A0',borderRadius:'10px',padding:'13px 16px',zIndex:'9999',maxWidth:'290px',backdropFilter:'blur(14px)',transform:'translateY(80px) scale(0.95)',opacity:'0',transition:'transform 0.45s cubic-bezier(0.34,1.56,0.64,1),opacity 0.3s ease'});
+      document.body.appendChild(t);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{t.style.transform='translateY(0) scale(1)';t.style.opacity='1';}));
+      setTimeout(()=>{t.style.transform='translateY(60px) scale(0.95)';t.style.opacity='0';setTimeout(()=>{t.remove();nextToast();},380);},3200);
+    }
+    function toast(d){queue.push(d);if(!busy)nextToast();}
+
+    const unlocks={chikoro:{icon:'◈',label:'Chikoro AI loaded',xp:'+60 XP'},platform:{icon:'◎',label:'Platform accessed',xp:'+60 XP'},pipeline:{icon:'◉',label:'Pipeline unlocked',xp:'+40 XP'}};
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting&&unlocks[e.target.id]){toast(unlocks[e.target.id]);obs.unobserve(e.target);}});},{threshold:0.2});
+    Object.keys(unlocks).forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+    setTimeout(()=>toast({icon:'◆',label:'Projects page loaded',xp:'Welcome'}),900);
+
+    document.querySelectorAll('.proj-visual,.pipe-card').forEach(card=>{
+      card.style.transformStyle='preserve-3d'; card.style.willChange='transform';
+      card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;card.style.transition='transform 0.06s ease-out,border-color 0.3s';card.style.transform=`translateY(-3px) rotateX(${-y*8}deg) rotateY(${x*8}deg)`;});
+      card.addEventListener('mouseleave',()=>{card.style.transition='transform 0.5s ease-out,border-color 0.3s';card.style.transform='translateY(0) rotateX(0) rotateY(0)';});
+    });
+
+    document.querySelectorAll('.btn-primary,.btn-ghost,.nav-cta').forEach(btn=>{
+      if(getComputedStyle(btn).position==='static')btn.style.position='relative';
+      btn.style.overflow='hidden';
+      btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();btn.style.transition='transform 0.1s ease-out,background 0.2s';btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.28}px,${(e.clientY-r.top-r.height/2)*0.28}px)`;});
+      btn.addEventListener('mouseleave',()=>{btn.style.transition='transform 0.5s cubic-bezier(0.34,1.56,0.64,1),background 0.2s';btn.style.transform='translate(0,0)';});
+      btn.addEventListener('click',e=>{const r=btn.getBoundingClientRect(),sz=Math.max(r.width,r.height)*2,sp=document.createElement('span');Object.assign(sp.style,{position:'absolute',borderRadius:'50%',width:sz+'px',height:sz+'px',background:'rgba(255,255,255,0.13)',left:(e.clientX-r.left-sz/2)+'px',top:(e.clientY-r.top-sz/2)+'px',transform:'scale(0)',animation:'ripple 0.6s ease-out forwards',pointerEvents:'none'});btn.appendChild(sp);setTimeout(()=>sp.remove(),600);});
+    });
+    const s=document.createElement('style');s.textContent='@keyframes ripple{to{transform:scale(1);opacity:0;}}';document.head.appendChild(s);
+
+    const fStyle=document.createElement('style');fStyle.textContent='.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}.reveal.visible{opacity:1;transform:translateY(0);}';document.head.appendChild(fStyle);
+    document.querySelectorAll('.proj-text,.proj-visual,.pipe-card,.eyebrow,.page-h1,.page-sub').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i*0.07)+'s';});
+    const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+    const logo=document.querySelector('.nav-logo');
+    if(logo){const gs=document.createElement('style');gs.textContent='@keyframes glitch{0%{text-shadow:none;}25%{text-shadow:-2px 0 #6060A0;letter-spacing:0.08em;}50%{text-shadow:2px 0 #B8B8DC;letter-spacing:0.03em;}75%{text-shadow:-1px 0 #6060A0;}100%{text-shadow:none;letter-spacing:0.05em;}}.glitching{animation:glitch 0.35s steps(2) forwards;}';document.head.appendChild(gs);logo.addEventListener('mouseenter',()=>{logo.classList.add('glitching');setTimeout(()=>logo.classList.remove('glitching'),350);});}
+  })();
+  </script>
+</body>
+</html>

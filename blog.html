@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<link rel="manifest" href="/site.webmanifest" />
+  <title>Scales AI — Blog & Product Updates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep:    #0C0C14;
+      --bg-surface: #141421;
+      --bg-card:    #1C1C2C;
+      --bg-light:   #F0F0F8;
+      --bg-ice:     #FAFAFF;
+      --chrome-1:   #3A3A58;
+      --chrome-2:   #6060A0;
+      --chrome-3:   #9090C8;
+      --chrome-4:   #B8B8DC;
+      --chrome-5:   #D8D8EE;
+      --text-bright:#F0F0FC;
+      --text-mid:   #9090B8;
+      --text-dim:   #5A5A80;
+      --text-dark:  #1A1A28;
+      --text-body:  #44445A;
+      --accent:     #8888F0;
+      --accent-dim: #4444A0;
+      --ff-display: 'Syne', sans-serif;
+      --ff-body:    'Outfit', sans-serif;
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--bg-deep);
+      color: var(--text-bright);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(12,12,20,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 0.5px solid rgba(144,144,200,0.12);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+    }
+
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-bright);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--chrome-4); }
+
+    .nav-cta {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bg-deep);
+      background: var(--chrome-4);
+      border: none;
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-cta:hover { background: var(--text-bright); }
+
+    /* ── BLOG HERO ─────────────────────────────────────────── */
+    #blog-hero {
+      padding: 160px 5% 80px;
+      position: relative;
+      background: var(--bg-deep);
+      overflow: hidden;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(96,96,160,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96,96,160,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, black 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, black 20%, transparent 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 720px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--chrome-3);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 0.5px solid var(--chrome-1);
+      background: rgba(96,96,160,0.1);
+      padding: 5px 14px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+    }
+
+    .hero-h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--text-bright);
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin: 0 auto;
+    }
+
+    /* ── BLOG FEED ─────────────────────────────────────── */
+    #blog-feed {
+      padding: 60px 5% 120px;
+      background: var(--bg-surface);
+      position: relative;
+    }
+
+    .blog-filters {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+
+    .filter-btn {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-mid);
+      background: transparent;
+      border: 0.5px solid var(--chrome-1);
+      padding: 8px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--chrome-3);
+      color: var(--text-bright);
+      background: rgba(96,96,160,0.1);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .article-card:hover {
+      border-color: var(--chrome-3);
+      transform: translateY(-3px);
+    }
+
+    .card-corner {
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle at top right, rgba(96,96,160,0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .article-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--chrome-3);
+      background: rgba(96,96,160,0.12);
+      border: 0.5px solid var(--chrome-1);
+      padding: 4px 10px;
+      border-radius: 30px;
+    }
+
+    .article-date {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+
+    .article-title {
+      font-family: var(--ff-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-bright);
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .article-excerpt {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      flex-grow: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--chrome-3);
+      text-decoration: none;
+      transition: color 0.2s, gap 0.2s;
+      margin-top: auto;
+    }
+
+    .article-card:hover .card-link { 
+      color: var(--text-bright); 
+      gap: 10px; 
+    }
+
+    /* Loader */
+    .loader {
+      text-align: center;
+      color: var(--text-mid);
+      font-size: 14px;
+      padding: 40px 0;
+      grid-column: 1 / -1;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      background: var(--bg-deep);
+      border-top: 0.5px solid rgba(96,96,160,0.15);
+      padding: 48px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--ff-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--chrome-3); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      Scales AI
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#mission">Mission</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <!-- BLOG HERO -->
+  <section id="blog-hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        News & Updates
+      </div>
+      <h1 class="hero-h1">The latest from Scales AI</h1>
+      <p class="hero-sub">
+        Explore product announcements, technical insights, and stories about building scalable intelligence for the African continent.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOG FEED -->
+  <section id="blog-feed">
+    
+    <div class="blog-filters">
+      <button class="filter-btn active" data-filter="All">All Updates</button>
+      <button class="filter-btn" data-filter="Product News">Product News</button>
+      <button class="filter-btn" data-filter="Engineering">Engineering</button>
+      <button class="filter-btn" data-filter="Company">Company</button>
+      <button class="filter-btn" data-filter="Chikoro AI">Chikoro AI</button>
+<button class="filter-btn" data-filter="Education">Education</button>
+<button class="filter-btn" data-filter="Parents">Parents</button>
+<button class="filter-btn" data-filter="Future of Technology">Future of Technology</button>
+<button class="filter-btn" data-filter="Teachers">Teachers</button>
+<button class="filter-btn" data-filter="Technology & Infrastructure">Technology & Infrastructure</button>
+<button class="filter-btn" data-filter="Everyday Life">Everyday Life</button>
+    </div>
+
+    <!-- JSON Data will be injected here -->
+    <div class="blog-grid" id="blog-grid-container">
+      <div class="loader">Loading updates...</div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-brand">Scales AI</div>
+      <div class="footer-copy">© 2026 Scales AI. Building African intelligence.</div>
+    </div>
+     <ul class="footer-links">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+  </footer>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── 1. GLOBAL UI SETUP ───────────────────────────── */
+    const bar = document.createElement('div');
+    Object.assign(bar.style, {
+      position: 'fixed', top: '0', left: '0',
+      height: '2px', width: '0%',
+      background: 'linear-gradient(90deg, #3A3A70, #9090C8, #D8D8EE)',
+      zIndex: '9999', transition: 'width 0.08s linear',
+      pointerEvents: 'none',
+    });
+    document.body.appendChild(bar);
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+
+    const dot  = document.createElement('div');
+    const ring = document.createElement('div');
+    Object.assign(dot.style, {
+      position: 'fixed', width: '6px', height: '6px',
+      borderRadius: '50%', background: '#B8B8DC',
+      pointerEvents: 'none', zIndex: '9998', transform: 'translate(-50%,-50%)',
+    });
+    Object.assign(ring.style, {
+      position: 'fixed', width: '28px', height: '28px',
+      borderRadius: '50%', border: '1px solid rgba(144,144,200,0.45)',
+      pointerEvents: 'none', zIndex: '9997', transform: 'translate(-50%,-50%)',
+      transition: 'width 0.2s, height 0.2s, border-color 0.2s',
+    });
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    let mx = -99, my = -99, rx = -99, ry = -99;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+
+    (function lagRing() {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(lagRing);
+    })();
+
+    // Helper to bind interactive effects to dynamically created elements
+    function bindInteractions() {
+      // Custom Cursor
+      document.querySelectorAll('a, button, .article-card').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.style.width = ring.style.height = '46px'; ring.style.borderColor = 'rgba(144,144,200,0.9)'; });
+        el.addEventListener('mouseleave', () => { ring.style.width = ring.style.height = '28px'; ring.style.borderColor = 'rgba(144,144,200,0.45)'; });
+      });
+
+      // 3D Tilt
+      document.querySelectorAll('.article-card').forEach(card => {
+        card.style.transformStyle = 'preserve-3d';
+        card.style.willChange = 'transform';
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width  - 0.5;
+          const y = (e.clientY - r.top)  / r.height - 0.5;
+          card.style.transition = 'transform 0.06s ease-out, border-color 0.3s';
+          card.style.transform  = `translateY(-3px) rotateX(${-y * 9}deg) rotateY(${x * 9}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transition = 'transform 0.5s ease-out, border-color 0.3s';
+          card.style.transform  = 'translateY(0) rotateX(0) rotateY(0)';
+        });
+      });
+
+      // Reveal Animations
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        el.style.transitionDelay = (i % 3 * 0.08) + 's';
+        revealObs.observe(el);
+      });
+    }
+
+    // Static Elements Interactions
+    document.querySelectorAll('.filter-btn, .nav-cta').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width  / 2) * 0.3;
+        const y = (e.clientY - r.top  - r.height / 2) * 0.3;
+        btn.style.transition = 'transform 0.1s ease-out, background 0.2s, color 0.2s';
+        btn.style.transform  = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transition = 'transform 0.5s cubic-bezier(0.34,1.56,0.64,1), background 0.2s, color 0.2s';
+        btn.style.transform  = 'translate(0,0)';
+      });
+    });
+
+    const fadeStyle = document.createElement('style');
+    fadeStyle.textContent = `.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; } .reveal.visible { opacity: 1; transform: translateY(0); }`;
+    document.head.appendChild(fadeStyle);
+
+    /* ── 2. DYNAMIC BLOG LOGIC ────────────────────────── */
+    const blogGrid = document.getElementById('blog-grid-container');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    let allPosts = [];
+
+    // Fetch JSON Data
+    fetch('posts.json?v=1')
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load posts.");
+        return response.json();
+      })
+      .then(data => {
+        allPosts = data;
+        renderPosts(allPosts);
+      })
+      .catch(err => {
+        console.error(err);
+        blogGrid.innerHTML = `<div class="loader">Unable to load updates at this time.</div>`;
+      });
+
+    // Render Function
+    function renderPosts(postsToRender) {
+      if (postsToRender.length === 0) {
+        blogGrid.innerHTML = `<div class="loader">No updates found in this category.</div>`;
+        return;
+      }
+
+      blogGrid.innerHTML = postsToRender.map(post => `
+        <a href="${post.link}" class="article-card reveal">
+          <div class="card-corner"></div>
+          <div class="article-meta">
+            <span class="card-tag">${post.tag}</span>
+            <span class="article-date">${post.date}</span>
+          </div>
+          <h2 class="article-title">${post.title}</h2>
+          <p class="article-excerpt">${post.excerpt}</p>
+          <span class="card-link">
+            Read article
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      `).join('');
+
+      // Rebind interactions to the newly created HTML elements
+      bindInteractions();
+    }
+
+    // Filter Logic
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        // Update active class
+        filterBtns.forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+
+        // Filter array
+        const filterValue = e.target.getAttribute('data-filter');
+        if (filterValue === 'All') {
+          renderPosts(allPosts);
+        } else {
+          const filteredPosts = allPosts.filter(post => post.tag === filterValue);
+          renderPosts(filteredPosts);
+        }
+      });
+    });
+
+  })();
+  </script>
+
+</body>
+</html>

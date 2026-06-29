@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<link rel="manifest" href="/site.webmanifest" />
+  <title>Documentation — Scales AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep:    #0C0C14;
+      --bg-surface: #141421;
+      --bg-card:    #1C1C2C;
+      --bg-code:    #111120;
+      --chrome-1:   #3A3A58;
+      --chrome-2:   #6060A0;
+      --chrome-3:   #9090C8;
+      --chrome-4:   #B8B8DC;
+      --chrome-5:   #D8D8EE;
+      --text-bright:#F0F0FC;
+      --text-mid:   #9090B8;
+      --text-dim:   #5A5A80;
+      --text-body:  #44445A;
+      --accent:     #8888F0;
+      --accent-green: #5AE68A;
+      --accent-amber: #F0C060;
+      --accent-red:   #F06060;
+      --ff-display: 'Syne', sans-serif;
+      --ff-body:    'Outfit', sans-serif;
+      --ff-mono:    'JetBrains Mono', monospace;
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+      --sidebar-w:  260px;
+      --nav-h:      60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--bg-deep);
+      color: var(--text-bright);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(12,12,20,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 0.5px solid rgba(144,144,200,0.12);
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-bright);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .logo-mark {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      background: var(--chrome-2);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .logo-mark svg { width: 16px; height: 16px; }
+
+    .nav-divider {
+      width: 1px; height: 20px;
+      background: var(--chrome-1);
+    }
+
+    .nav-doc-label {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--chrome-4); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .doc-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      cursor: text;
+      transition: border-color 0.2s;
+      min-width: 200px;
+    }
+
+    .doc-search:focus-within { border-color: var(--chrome-3); }
+
+    .doc-search svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.5; }
+
+    .doc-search input {
+      background: none;
+      border: none;
+      outline: none;
+      font-family: var(--ff-body);
+      font-size: 13px;
+      color: var(--text-mid);
+      width: 100%;
+    }
+
+    .doc-search input::placeholder { color: var(--text-dim); }
+
+    .nav-cta {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bg-deep);
+      background: var(--chrome-4);
+      border: none;
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-cta:hover { background: var(--text-bright); }
+
+    /* ── LAYOUT ───────────────────────────────────────── */
+    .doc-layout {
+      display: flex;
+      padding-top: var(--nav-h);
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ──────────────────────────────────────── */
+    .sidebar {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-right: 0.5px solid rgba(96,96,160,0.15);
+      overflow-y: auto;
+      padding: 32px 0 48px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--chrome-1) transparent;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--chrome-1); border-radius: 2px; }
+
+    .sidebar-section {
+      margin-bottom: 28px;
+    }
+
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 0 24px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 24px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-mid);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+
+    .sidebar-link:hover {
+      color: var(--chrome-4);
+      background: rgba(96,96,160,0.06);
+    }
+
+    .sidebar-link.active {
+      color: var(--chrome-4);
+      border-left-color: var(--chrome-3);
+      background: rgba(96,96,160,0.1);
+    }
+
+    .sidebar-link .link-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--chrome-2);
+      flex-shrink: 0;
+    }
+
+    .sidebar-link.active .link-dot {
+      background: var(--chrome-3);
+    }
+
+    .sidebar-badge {
+      margin-left: auto;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 20px;
+      border: 0.5px solid;
+    }
+
+    .badge-live { color: var(--accent-green); border-color: rgba(90,230,138,0.3); background: rgba(90,230,138,0.08); }
+    .badge-beta { color: var(--accent-amber); border-color: rgba(240,192,96,0.3); background: rgba(240,192,96,0.08); }
+    .badge-soon { color: var(--text-dim); border-color: var(--chrome-1); background: transparent; }
+
+    /* ── MAIN CONTENT ─────────────────────────────────── */
+    .doc-main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ── PAGE HERO ────────────────────────────────────── */
+    .doc-hero {
+      padding: 72px 10% 60px 8%;
+      background: var(--bg-deep);
+      border-bottom: 0.5px solid rgba(96,96,160,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doc-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(96,96,160,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96,96,160,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 60% 100% at 80% 50%, black 20%, transparent 100%);
+    }
+
+    .doc-hero-inner { position: relative; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--chrome-3);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 0.5px solid var(--chrome-1);
+      background: rgba(96,96,160,0.1);
+      padding: 5px 14px;
+      border-radius: 30px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--chrome-3);
+    }
+
+    .doc-hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-bright);
+      margin-bottom: 16px;
+      line-height: 1.08;
+    }
+
+    .doc-hero h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--chrome-3);
+    }
+
+    .doc-hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .doc-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-dim);
+      font-family: var(--ff-body);
+    }
+
+    .meta-chip svg { width: 13px; height: 13px; opacity: 0.6; }
+
+    /* ── CONTENT AREA ─────────────────────────────────── */
+    .doc-content {
+      padding: 60px 10% 80px 8%;
+      max-width: 860px;
+    }
+
+    /* Doc Section */
+    .doc-section {
+      margin-bottom: 72px;
+      scroll-margin-top: calc(var(--nav-h) + 24px);
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--chrome-2);
+      margin-bottom: 12px;
+    }
+
+    .doc-section h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-bright);
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 0.5px solid rgba(96,96,160,0.18);
+    }
+
+    .doc-section h3 {
+      font-family: var(--ff-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin: 32px 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-section h4 {
+      font-family: var(--ff-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--chrome-3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 24px 0 8px;
+    }
+
+    .doc-section p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .doc-section p:last-child { margin-bottom: 0; }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin: 24px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .callout-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .callout-body { flex: 1; }
+
+    .callout-title {
+      font-family: var(--ff-display);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .callout-text {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    .callout.info {
+      background: rgba(96,96,160,0.1);
+      border: 0.5px solid rgba(96,96,160,0.3);
+    }
+    .callout.info .callout-title { color: var(--chrome-4); }
+    .callout.info .callout-text { color: var(--text-mid); }
+
+    .callout.success {
+      background: rgba(90,230,138,0.06);
+      border: 0.5px solid rgba(90,230,138,0.25);
+    }
+    .callout.success .callout-title { color: var(--accent-green); }
+    .callout.success .callout-text { color: var(--text-mid); }
+
+    .callout.warning {
+      background: rgba(240,192,96,0.06);
+      border: 0.5px solid rgba(240,192,96,0.25);
+    }
+    .callout.warning .callout-title { color: var(--accent-amber); }
+    .callout.warning .callout-text { color: var(--text-mid); }
+
+    /* Code blocks */
+    .code-block {
+      background: var(--bg-code);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-md);
+      margin: 20px 0;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 0.5px solid var(--chrome-1);
+      background: rgba(96,96,160,0.06);
+    }
+
+    .code-lang {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .code-copy {
+      font-family: var(--ff-body);
+      font-size: 11px;
+      color: var(--text-dim);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s;
+    }
+
+    .code-copy:hover { color: var(--chrome-3); }
+    .code-copy svg { width: 12px; height: 12px; }
+
+    .code-body {
+      padding: 20px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--chrome-1) transparent;
+    }
+
+    .code-body::-webkit-scrollbar { height: 4px; }
+    .code-body::-webkit-scrollbar-track { background: transparent; }
+    .code-body::-webkit-scrollbar-thumb { background: var(--chrome-1); border-radius: 2px; }
+
+    .code-body pre {
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--chrome-5);
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    .code-body .ck { color: var(--chrome-3); }     /* keyword */
+    .code-body .cs { color: #8ABFC8; }              /* string */
+    .code-body .cc { color: #6A8A6A; }              /* comment */
+    .code-body .cn { color: #C8A8E8; }              /* number */
+    .code-body .cp { color: var(--chrome-4); }      /* property */
+    .code-body .cf { color: #E8A878; }              /* function */
+
+    /* Inline code */
+    code {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      background: rgba(96,96,160,0.14);
+      border: 0.5px solid var(--chrome-1);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--chrome-4);
+    }
+
+    /* Parameter table */
+    .param-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    .param-table th {
+      font-family: var(--ff-display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 0.5px solid var(--chrome-1);
+      background: rgba(96,96,160,0.06);
+    }
+
+    .param-table td {
+      padding: 12px 14px;
+      border-bottom: 0.5px solid rgba(96,96,160,0.1);
+      vertical-align: top;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .param-table tr:last-child td { border-bottom: none; }
+    .param-table tr:hover td { background: rgba(96,96,160,0.04); }
+
+    .param-name {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--chrome-4);
+      white-space: nowrap;
+    }
+
+    .param-type {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: #8ABFC8;
+    }
+
+    .param-required {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      background: rgba(240,192,96,0.08);
+      border: 0.5px solid rgba(240,192,96,0.25);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    /* Feature grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--chrome-3);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      background: rgba(96,96,160,0.15);
+      border: 0.5px solid var(--chrome-1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-icon svg { width: 18px; height: 18px; }
+
+    .feature-name {
+      font-family: var(--ff-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 6px;
+    }
+
+    .feature-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* Step list */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(96,96,160,0.15);
+      border: 0.5px solid var(--chrome-2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--chrome-3);
+      flex-shrink: 0;
+    }
+
+    .step-body { flex: 1; padding-top: 4px; }
+
+    .step-title {
+      font-family: var(--ff-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* Endpoint card */
+    .endpoint {
+      background: var(--bg-card);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-md);
+      margin: 16px 0;
+      overflow: hidden;
+    }
+
+    .endpoint-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 0.5px solid var(--chrome-1);
+      background: rgba(96,96,160,0.06);
+    }
+
+    .method {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .method.get { background: rgba(90,230,138,0.12); color: var(--accent-green); border: 0.5px solid rgba(90,230,138,0.25); }
+    .method.post { background: rgba(136,136,240,0.12); color: var(--accent); border: 0.5px solid rgba(136,136,240,0.25); }
+    .method.delete { background: rgba(240,96,96,0.12); color: var(--accent-red); border: 0.5px solid rgba(240,96,96,0.25); }
+
+    .endpoint-path {
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      color: var(--chrome-5);
+    }
+
+    .endpoint-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-left: auto;
+    }
+
+    .endpoint-body {
+      padding: 16px 18px;
+    }
+
+    /* Status indicator */
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 0.5px solid var(--chrome-1);
+      border-radius: var(--radius-sm);
+      margin: 8px 0;
+      font-size: 13px;
+      color: var(--text-mid);
+    }
+
+    .status-dot-live {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(90,230,138,0.5);
+      animation: pulse-dot 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    .status-label { font-weight: 500; color: var(--text-bright); }
+
+    /* TOC right rail */
+    .doc-toc {
+      position: fixed;
+      top: var(--nav-h);
+      right: 0;
+      width: 200px;
+      padding: 40px 24px;
+      height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toc-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+
+    .toc-link {
+      font-size: 12px;
+      color: var(--text-dim);
+      text-decoration: none;
+      display: block;
+      padding: 5px 0 5px 12px;
+      border-left: 1px solid var(--chrome-1);
+      margin-bottom: 4px;
+      transition: color 0.15s, border-color 0.15s;
+      line-height: 1.4;
+    }
+
+    .toc-link:hover {
+      color: var(--chrome-3);
+      border-color: var(--chrome-3);
+    }
+
+    .toc-link.active {
+      color: var(--chrome-4);
+      border-color: var(--chrome-4);
+    }
+
+    /* Version badge */
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--chrome-3);
+      background: rgba(96,96,160,0.1);
+      border: 0.5px solid var(--chrome-1);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 1200px) {
+      .doc-toc { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .doc-content { padding: 40px 5% 60px; }
+      .doc-hero { padding: 60px 5% 48px; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .doc-main { margin-left: 0; }
+      .nav-links { display: none; }
+      .doc-search { display: none; }
+      .doc-content { padding: 32px 5% 48px; }
+    }
+
+    /* Divider */
+    .divider {
+      height: 0.5px;
+      background: rgba(96,96,160,0.15);
+      margin: 48px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-left">
+      <a href="index.html" class="nav-logo">
+        Scales AI
+      </a>
+      <div class="nav-divider"></div>
+      <span class="nav-doc-label">Documentation</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="index.html#mission">Mission</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="doc-search">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M10 10L13.5 13.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" placeholder="Search docs…" />
+      </div>
+      <a href="contact.html" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <!-- LAYOUT -->
+  <div class="doc-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Getting started</div>
+        <a href="#overview" class="sidebar-link active"><span class="link-dot"></span>Overview</a>
+        <a href="#quickstart" class="sidebar-link"><span class="link-dot"></span>Quickstart</a>
+        <a href="#authentication" class="sidebar-link"><span class="link-dot"></span>Authentication</a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Products</div>
+        <a href="#chikoro" class="sidebar-link">
+          <span class="link-dot"></span>Chikoro AI
+          <span class="sidebar-badge badge-live">Live</span>
+        </a>
+        <a href="#platform" class="sidebar-link">
+          <span class="link-dot"></span>Scales Platform
+          <span class="sidebar-badge badge-live">Live</span>
+        </a>
+        <a href="#health" class="sidebar-link">
+          <span class="link-dot"></span>Scales Health
+          <span class="sidebar-badge badge-soon">Soon</span>
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">API Reference</div>
+        <a href="#api-overview" class="sidebar-link"><span class="link-dot"></span>Overview</a>
+        <a href="#endpoints" class="sidebar-link"><span class="link-dot"></span>Endpoints</a>
+        <a href="#errors" class="sidebar-link"><span class="link-dot"></span>Errors &amp; Responses</a>
+        <a href="#rate-limits" class="sidebar-link"><span class="link-dot"></span>Rate Limits</a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Integrations</div>
+        <a href="#whatsapp" class="sidebar-link"><span class="link-dot"></span>WhatsApp / USSD</a>
+        <a href="#webhooks" class="sidebar-link"><span class="link-dot"></span>Webhooks</a>
+        <a href="#sdks" class="sidebar-link">
+          <span class="link-dot"></span>SDKs
+          <span class="sidebar-badge badge-beta">Beta</span>
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Support</div>
+        <a href="#faq" class="sidebar-link"><span class="link-dot"></span>FAQ</a>
+        <a href="#changelog" class="sidebar-link"><span class="link-dot"></span>Changelog</a>
+        <a href="contact.html" class="sidebar-link"><span class="link-dot"></span>Contact us</a>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="doc-main">
+
+      <!-- DOC HERO -->
+      <div class="doc-hero">
+        <div class="doc-hero-inner">
+          <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Developer Docs</div>
+          <h1>Scales AI <span class="outline">Documentation</span></h1>
+          <p class="doc-hero-sub">Everything you need to build with Scales AI — from quick starts and API references to integration guides and product-specific documentation.</p>
+          <div class="doc-hero-meta">
+            <span class="version-badge">v1.2.0</span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M8 5V8L10 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              Last updated May 2026
+            </span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 4V3.5a3 3 0 0 1 6 0V4" stroke="currentColor" stroke-width="1.2"/></svg>
+              API v1 stable
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="doc-content">
+
+        <!-- OVERVIEW -->
+        <section class="doc-section" id="overview">
+          <div class="section-eyebrow">Introduction</div>
+          <h2>Overview</h2>
+          <p>Scales AI is an African technology company building purposeful AI products for education, industry, and the future. This documentation covers how to use, integrate with, and build on top of the Scales AI platform and its products.</p>
+          <p>Whether you're a developer integrating our REST API, a school deploying Chikoro AI, or a business adopting the Scales AI Platform, you'll find everything you need here.</p>
+
+          <div class="callout info">
+            <div class="callout-icon">◈</div>
+            <div class="callout-body">
+              <div class="callout-title">Built for African context</div>
+              <div class="callout-text">Our APIs and SDKs are designed to handle low-bandwidth environments, USSD delivery channels, and multilingual input natively. Read about our <a href="#whatsapp" style="color:var(--chrome-3);">USSD/WhatsApp integration</a> to learn more.</div>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 2L18 6.5V10C18 14.5 14.5 18.5 10 20C5.5 18.5 2 14.5 2 10V6.5L10 2Z" stroke="#9090C8" stroke-width="1.2"/></svg>
+              </div>
+              <div class="feature-name">Chikoro AI</div>
+              <div class="feature-desc">AI-powered learning platform for African students. Curriculum-aligned, offline-capable.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#9090C8" stroke-width="1.2"/><path d="M10 4V10L13 13" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feature-name">Scales Platform</div>
+              <div class="feature-desc">Enterprise AI automation and analytics. REST API, no-code builder, 40+ integrations.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h4l3-6 4 12 3-6h3" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="feature-name">Scales Health</div>
+              <div class="feature-desc">AI-assisted clinical decision support for African healthcare workers. Coming soon.</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- QUICKSTART -->
+        <section class="doc-section" id="quickstart">
+          <div class="section-eyebrow">Getting started</div>
+          <h2>Quickstart</h2>
+          <p>Get up and running with the Scales AI API in under five minutes. Follow the steps below to make your first API call.</p>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <div class="step-title">Request access</div>
+                <div class="step-desc">Scales AI is currently in access-controlled beta. <a href="contact.html" style="color:var(--chrome-3);">Contact us</a> to receive your API key and organisation credentials.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <div class="step-title">Set your API key</div>
+                <div class="step-desc">Store your API key as an environment variable. Never commit it to source control.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash</span>
+              <button class="code-copy" onclick="copyCode(this)">
+                <svg viewBox="0 0 14 14" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M2 10V3a1 1 0 0 1 1-1h7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Copy
+              </button>
+            </div>
+            <div class="code-body">
+<pre><span class="ck">export</span> SCALES_API_KEY=<span class="cs">"cc846_xxxxxxxxxxxxxxxxxxxxxxxx"</span></pre>
+            </div>
+          </div>
+
+          <div class="step-list" style="margin-top:24px;">
+            <div class="step-item">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <div class="step-title">Make your first request</div>
+                <div class="step-desc">Send a test request to verify your credentials and confirm your access is active.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">cURL</span>
+              <button class="code-copy" onclick="copyCode(this)">
+                <svg viewBox="0 0 14 14" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M2 10V3a1 1 0 0 1 1-1h7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Copy
+              </button>
+            </div>
+            <div class="code-body">
+<pre><span class="cf">curl</span> <span class="cs">https://api.scalesai.online/v1/ping</span> \
+  <span class="ck">-H</span> <span class="cs">"Authorization: Bearer $SCALES_API_KEY"</span> \
+  <span class="ck">-H</span> <span class="cs">"Content-Type: application/json"</span></pre>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Response · 200 OK</span>
+              <button class="code-copy" onclick="copyCode(this)">
+                <svg viewBox="0 0 14 14" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M2 10V3a1 1 0 0 1 1-1h7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Copy
+              </button>
+            </div>
+            <div class="code-body">
+<pre>{
+  <span class="cp">"status"</span>: <span class="cs">"ok"</span>,
+  <span class="cp">"version"</span>: <span class="cs">"1.2.0"</span>,
+  <span class="cp">"org"</span>: <span class="cs">"your-organisation"</span>,
+  <span class="cp">"timestamp"</span>: <span class="cs">"2026-05-19T10:00:00Z"</span>
+}</pre>
+            </div>
+          </div>
+
+          <div class="callout success">
+            <div class="callout-icon">✓</div>
+            <div class="callout-body">
+              <div class="callout-title">You're live</div>
+              <div class="callout-text">A 200 response confirms your API key is valid and your account is active. You can now begin making requests to any of the product endpoints below.</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- AUTHENTICATION -->
+        <section class="doc-section" id="authentication">
+          <div class="section-eyebrow">Security</div>
+          <h2>Authentication</h2>
+          <p>All requests to the Scales AI API must be authenticated with a Bearer token passed in the <code>Authorization</code> header.</p>
+
+          <h3>API Keys</h3>
+          <p>API keys are scoped per organisation and optionally per product (Chikoro, Platform, Health). Keys take one of two forms:</p>
+
+          <table class="param-table">
+            <thead>
+              <tr>
+                <th>Prefix</th>
+                <th>Scope</th>
+                <th>Environment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="param-name">cc846_</span></td>
+                <td>Full production access</td>
+                <td>Production</td>
+              </tr>
+              <tr>
+                <td><span class="param-name">sk_test_</span></td>
+                <td>Sandbox with mock responses</td>
+                <td>Testing</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout warning">
+            <div class="callout-icon">⚠</div>
+            <div class="callout-body">
+              <div class="callout-title">Keep keys secret</div>
+              <div class="callout-text">Never expose API keys in client-side code, public repositories, or logs. If a key is compromised, contact <a href="mailto:hello@scalesai.online" style="color:var(--chrome-3);">hello@scalesai.online</a> immediately to rotate it.</div>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">JavaScript · Node.js</span>
+              <button class="code-copy" onclick="copyCode(this)">
+                <svg viewBox="0 0 14 14" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M2 10V3a1 1 0 0 1 1-1h7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Copy
+              </button>
+            </div>
+            <div class="code-body">
+<pre><span class="ck">const</span> response = <span class="ck">await</span> <span class="cf">fetch</span>(<span class="cs">'https://api.scalesai.online/v1/platform/query'</span>, {
+  method: <span class="cs">'POST'</span>,
+  headers: {
+    <span class="cs">'Authorization'</span>: <span class="cs">`Bearer <span class="ck">${</span>process.env.SCALES_API_KEY<span class="ck">}</span>`</span>,
+    <span class="cs">'Content-Type'</span>: <span class="cs">'application/json'</span>,
+  },
+  body: <span class="cf">JSON.stringify</span>({ prompt: <span class="cs">'Summarise Q1 sales by region'</span> }),
+});</pre>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- CHIKORO -->
+        <section class="doc-section" id="chikoro">
+          <div class="section-eyebrow">Product · Education</div>
+          <h2>Chikoro AI</h2>
+          <p>Chikoro AI is an AI-powered learning platform for African students, providing personalised tutoring, curriculum-aligned content, and adaptive assessments. It is designed for the real conditions of African classrooms — low bandwidth, shared devices, and multilingual learners.</p>
+
+          <div class="status-row">
+            <div class="status-dot-live"></div>
+            <span class="status-label">Live</span>
+            <span style="color:var(--text-dim);font-size:12px;">— Available now at chikoro-ai.com</span>
+          </div>
+
+          <h3>Key capabilities</h3>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M4 14L8 10L11 13L15 8L18 11" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="feature-name">Adaptive Tutoring</div>
+              <div class="feature-desc">Personalised paths that adjust in real time based on student performance and gaps.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v14M3 10h14" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feature-name">Curriculum Aligned</div>
+              <div class="feature-desc">ZIMSEC, CAPS, and Cambridge. Mapped to national syllabi, not generic content.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M2 10a8 8 0 1016 0A8 8 0 002 10z" stroke="#9090C8" stroke-width="1.2"/><path d="M8 10l2 2 4-4" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feature-name">Offline Mode</div>
+              <div class="feature-desc">Core content cached locally. Students can learn without a live connection.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="14" height="10" rx="2" stroke="#9090C8" stroke-width="1.2"/><path d="M7 9h6M7 12h4" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feature-name">Multilingual</div>
+              <div class="feature-desc">English, Shona, Ndebele, Zulu, and Afrikaans. More languages in development.</div>
+            </div>
+          </div>
+
+          <h3>Chikoro API</h3>
+          <p>The Chikoro API allows schools and edtech platforms to embed Chikoro's tutoring engine directly into their own systems.</p>
+
+          <div class="endpoint">
+            <div class="endpoint-header">
+              <span class="method post">POST</span>
+              <span class="endpoint-path">/v1/chikoro/session</span>
+              <span class="endpoint-desc">Start a tutoring session</span>
+            </div>
+            <div class="endpoint-body">
+              <table class="param-table">
+                <thead>
+                  <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="param-name">student_id</span> <span class="param-required">required</span></td>
+                    <td><span class="param-type">string</span></td>
+                    <td>Unique identifier for the student in your system.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="param-name">subject</span> <span class="param-required">required</span></td>
+                    <td><span class="param-type">string</span></td>
+                    <td>Subject slug e.g. <code>mathematics</code>, <code>history</code>, <code>science</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="param-name">curriculum</span></td>
+                    <td><span class="param-type">string</span></td>
+                    <td>One of <code>zimsec</code>, <code>caps</code>, <code>cambridge</code>. Defaults to <code>zimsec</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="param-name">language</span></td>
+                    <td><span class="param-type">string</span></td>
+                    <td>ISO language code. Defaults to <code>en</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="param-name">grade</span></td>
+                    <td><span class="param-type">integer</span></td>
+                    <td>Grade level 1–13.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <div class="endpoint-header">
+              <span class="method get">GET</span>
+              <span class="endpoint-path">/v1/chikoro/progress/:student_id</span>
+              <span class="endpoint-desc">Fetch student progress</span>
+            </div>
+            <div class="endpoint-body">
+              <p style="font-size:13px;color:var(--text-mid);line-height:1.6;">Returns a full progress report for the given student including subject scores, lesson completion rates, identified learning gaps, and time-on-task metrics.</p>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Python</span>
+              <button class="code-copy" onclick="copyCode(this)">
+                <svg viewBox="0 0 14 14" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M2 10V3a1 1 0 0 1 1-1h7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Copy
+              </button>
+            </div>
+            <div class="code-body">
+<pre><span class="ck">import</span> requests
+
+session = requests.<span class="cf">post</span>(
+    <span class="cs">"https://api.scalesai.online/v1/chikoro/session"</span>,
+    headers={<span class="cs">"Authorization"</span>: <span class="cs">f"Bearer <span class="ck">{</span>api_key<span class="ck">}</span>"</span>},
+    json={
+        <span class="cs">"student_id"</span>: <span class="cs">"stu_abc123"</span>,
+        <span class="cs">"subject"</span>: <span class="cs">"mathematics"</span>,
+        <span class="cs">"curriculum"</span>: <span class="cs">"zimsec"</span>,
+        <span class="cs">"grade"</span>: <span class="cn">9</span>,
+        <span class="cs">"language"</span>: <span class="cs">"sn"</span>,   <span class="cc"># Shona</span>
+    }
+)
+
+print(session.<span class="cf">json</span>())
+<span class="cc"># { "session_id": "sess_xyz", "tutor_url": "...", "expires_at": "..." }</span></pre>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- PLATFORM -->
+        <section class="doc-section" id="platform">
+          <div class="section-eyebrow">Product · Enterprise</div>
+          <h2>Scales AI Platform</h2>
+          <p>The Scales AI Platform gives African organisations the tools to automate workflows, surface meaningful insights from data, and integrate intelligent automation — without needing a machine learning team.</p>
+
+          <div class="status-row">
+            <div class="status-dot-live"></div>
+            <span class="status-label">Live</span>
+            <span style="color:var(--text-dim);font-size:12px;">— API v1 stable · 99.8% uptime SLA</span>
+          </div>
+
+          <h3>Platform API</h3>
+          <p>The Platform API exposes inference, workflow automation, and data analysis endpoints. All responses are JSON. All requests require authentication.</p>
+
+          <div class="endpoint">
+            <div class="endpoint-header">
+              <span class="method post">POST</span>
+              <span class="endpoint-path">/v1/platform/query</span>
+              <span class="endpoint-desc">Run an AI query</span>
+            </div>
+            <div class="endpoint-body">
+              <table class="param-table">
+                <thead>
+                  <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="param-name">prompt</span> <span class="param-required">required</span></td>
+                    <td><span class="param-type">string</span></td>
+                    <td>Natural language query or instruction for the AI model.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="param-name">context</span></td>
+                    <td><span class="param-type">object</span></td>
+                    <td>Optional data context (e.g. CSV rows, JSON objects) to ground the response.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="param-name">model</span></td>
+                    <td><span class="param-type">string</span></td>
+                    <td>Model variant. Defaults to <code>scales-1</code>. Use <code>scales-1-lite</code> for low-latency needs.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="param-name">max_tokens</span></td>
+                    <td><span class="param-type">integer</span></td>
+                    <td>Maximum tokens in the response. Default <code>512</code>, max <code>4096</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="param-name">stream</span></td>
+                    <td><span class="param-type">boolean</span></td>
+                    <td>If <code>true</code>, response streams as server-sent events. Default <code>false</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <div class="endpoint-header">
+              <span class="method post">POST</span>
+              <span class="endpoint-path">/v1/platform/workflow/trigger</span>
+              <span class="endpoint-desc">Trigger an automation workflow</span>
+            </div>
+            <div class="endpoint-body">
+              <p style="font-size:13px;color:var(--text-mid);line-height:1.6;">Triggers a named workflow defined in the no-code builder. Pass a <code>workflow_id</code> and optional <code>payload</code> object to inject data into the flow.</p>
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <div class="endpoint-header">
+              <span class="method get">GET</span>
+              <span class="endpoint-path">/v1/platform/analytics</span>
+              <span class="endpoint-desc">Fetch usage analytics</span>
+            </div>
+            <div class="endpoint-body">
+              <p style="font-size:13px;color:var(--text-mid);line-height:1.6;">Returns API usage statistics for your organisation including token consumption, request counts, and model breakdown — scoped by date range using <code>from</code> and <code>to</code> query params.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- HEALTH -->
+        <section class="doc-section" id="health">
+          <div class="section-eyebrow">Product · Healthcare</div>
+          <h2>Scales Health</h2>
+          <p>Scales Health will bring AI-assisted clinical decision support to African healthcare workers — designed for under-resourced clinics, community health workers, and primary care settings.</p>
+
+          <div class="callout info">
+            <div class="callout-icon">◎</div>
+            <div class="callout-body">
+              <div class="callout-title">In development — early access opening soon</div>
+              <div class="callout-text">Scales Health is currently in active development. If you are a healthcare organisation, clinic, or NGO interested in piloting the product, <a href="contact.html" style="color:var(--chrome-3);">contact us</a> to express interest and join the early access list.</div>
+            </div>
+          </div>
+
+          <h3>Planned capabilities</h3>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v14M3 10h14" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feature-name">Clinical Decision Support</div>
+              <div class="feature-desc">Symptom-based differential diagnosis assistance for community health workers.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="14" height="10" rx="2" stroke="#9090C8" stroke-width="1.2"/><path d="M3 9h14" stroke="#9090C8" stroke-width="1.2"/></svg>
+              </div>
+              <div class="feature-name">Patient Records</div>
+              <div class="feature-desc">Lightweight, offline-capable patient record management suited to rural clinics.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M4 14L8 10L11 13L15 8L18 11" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="feature-name">Epidemiological Signals</div>
+              <div class="feature-desc">Aggregate anonymised data to surface disease outbreak signals at regional level.</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- API OVERVIEW -->
+        <section class="doc-section" id="api-overview">
+          <div class="section-eyebrow">API Reference</div>
+          <h2>API Overview</h2>
+          <p>The Scales AI API is a REST API with JSON request and response bodies. It is versioned via the URL path — the current stable version is <code>v1</code>.</p>
+
+          <h3>Base URL</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Base URL</span>
+            </div>
+            <div class="code-body">
+              <pre><span class="cs">https://api.scalesai.online/v1</span></pre>
+            </div>
+          </div>
+
+          <h3>Request format</h3>
+          <p>All <code>POST</code> and <code>PUT</code> requests must include a <code>Content-Type: application/json</code> header and a JSON body. <code>GET</code> requests use query parameters.</p>
+
+          <h3>Response format</h3>
+          <p>All responses are JSON. Successful responses include a top-level <code>data</code> field. Error responses include <code>error.code</code> and <code>error.message</code>.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Success response structure</span>
+            </div>
+            <div class="code-body">
+<pre>{
+  <span class="cp">"ok"</span>: <span class="ck">true</span>,
+  <span class="cp">"data"</span>: { <span class="cc">/* response payload */</span> },
+  <span class="cp">"meta"</span>: {
+    <span class="cp">"request_id"</span>: <span class="cs">"req_abc123"</span>,
+    <span class="cp">"latency_ms"</span>: <span class="cn">74</span>
+  }
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ERRORS -->
+        <section class="doc-section" id="errors">
+          <div class="section-eyebrow">API Reference</div>
+          <h2>Errors &amp; Responses</h2>
+          <p>The API uses standard HTTP status codes. Errors return a JSON body with a machine-readable <code>code</code> and human-readable <code>message</code>.</p>
+
+          <table class="param-table">
+            <thead>
+              <tr><th>HTTP Code</th><th>Error Code</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>200</td>
+                <td><span class="param-name" style="color:var(--accent-green);">ok</span></td>
+                <td>Request succeeded.</td>
+              </tr>
+              <tr>
+                <td>400</td>
+                <td><span class="param-name" style="color:var(--accent-amber);">bad_request</span></td>
+                <td>Malformed request body or missing required parameters.</td>
+              </tr>
+              <tr>
+                <td>401</td>
+                <td><span class="param-name" style="color:var(--accent-amber);">unauthorized</span></td>
+                <td>Missing or invalid API key.</td>
+              </tr>
+              <tr>
+                <td>403</td>
+                <td><span class="param-name" style="color:var(--accent-amber);">forbidden</span></td>
+                <td>Your key does not have access to this endpoint or product.</td>
+              </tr>
+              <tr>
+                <td>429</td>
+                <td><span class="param-name" style="color:var(--accent-amber);">rate_limited</span></td>
+                <td>Too many requests. Respect the <code>Retry-After</code> header.</td>
+              </tr>
+              <tr>
+                <td>500</td>
+                <td><span class="param-name" style="color:var(--accent-red);">internal_error</span></td>
+                <td>Something went wrong on our end. Contact support with your <code>request_id</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- RATE LIMITS -->
+        <section class="doc-section" id="rate-limits">
+          <div class="section-eyebrow">API Reference</div>
+          <h2>Rate Limits</h2>
+          <p>Rate limits are applied per API key, per minute. Limits vary by plan and product. When you exceed a limit, requests return <code>429 rate_limited</code> with a <code>Retry-After</code> header in seconds.</p>
+
+          <table class="param-table">
+            <thead>
+              <tr><th>Plan</th><th>Requests / min</th><th>Tokens / day</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Beta access</td>
+                <td>30</td>
+                <td>500,000</td>
+              </tr>
+              <tr>
+                <td>Starter</td>
+                <td>60</td>
+                <td>2,000,000</td>
+              </tr>
+              <tr>
+                <td>Growth</td>
+                <td>300</td>
+                <td>10,000,000</td>
+              </tr>
+              <tr>
+                <td>Enterprise</td>
+                <td>Negotiated</td>
+                <td>Unlimited</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- WHATSAPP / USSD -->
+        <section class="doc-section" id="whatsapp">
+          <div class="section-eyebrow">Integrations</div>
+          <h2>WhatsApp &amp; USSD</h2>
+          <p>Scales AI is built for the real Africa — including environments where users access services through WhatsApp or USSD rather than web browsers. Both channels are first-class citizens.</p>
+
+          <h3>WhatsApp integration</h3>
+          <p>Connect the Scales AI Platform to your WhatsApp Business account to enable AI-powered chatbot flows, query handling, and content delivery over WhatsApp. Works natively on any mobile data connection.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Webhook payload · WhatsApp</span>
+            </div>
+            <div class="code-body">
+<pre>{
+  <span class="cp">"channel"</span>: <span class="cs">"whatsapp"</span>,
+  <span class="cp">"from"</span>: <span class="cs">"+263771234567"</span>,
+  <span class="cp">"message"</span>: <span class="cs">"Explain photosynthesis in simple terms"</span>,
+  <span class="cp">"session_id"</span>: <span class="cs">"wa_sess_xyz"</span>
+}</pre>
+            </div>
+          </div>
+
+          <h3>USSD integration</h3>
+          <p>The USSD gateway allows feature phone users to access Scales AI products without data or a smartphone. Ideal for Chikoro's student population in rural and peri-urban areas.</p>
+
+          <div class="callout info">
+            <div class="callout-icon">◈</div>
+            <div class="callout-body">
+              <div class="callout-title">USSD flow design</div>
+              <div class="callout-text">USSD sessions are short-lived (typically 182 seconds). Design flows with minimal menu depth and clear navigation. The USSD session object contains <code>session_id</code>, <code>msisdn</code>, <code>input</code>, and <code>stage</code>.</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- WEBHOOKS -->
+        <section class="doc-section" id="webhooks">
+          <div class="section-eyebrow">Integrations</div>
+          <h2>Webhooks</h2>
+          <p>Scales AI can deliver event notifications to your server via webhooks. Register a HTTPS endpoint in your dashboard and we will POST a signed JSON payload when events occur.</p>
+
+          <h3>Events</h3>
+
+          <table class="param-table">
+            <thead>
+              <tr><th>Event</th><th>Product</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="param-name">student.progress_updated</span></td>
+                <td>Chikoro</td>
+                <td>Fired when a student completes a lesson or assessment.</td>
+              </tr>
+              <tr>
+                <td><span class="param-name">workflow.completed</span></td>
+                <td>Platform</td>
+                <td>Fired when an automation workflow run finishes.</td>
+              </tr>
+              <tr>
+                <td><span class="param-name">workflow.failed</span></td>
+                <td>Platform</td>
+                <td>Fired when a workflow run fails. Includes error details.</td>
+              </tr>
+              <tr>
+                <td><span class="param-name">query.completed</span></td>
+                <td>Platform</td>
+                <td>Fired when a streaming query finishes producing output.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Verifying signatures</h3>
+          <p>All webhook payloads are signed with HMAC-SHA256 using your webhook secret. Verify the <code>X-Scales-Signature</code> header before processing any payload.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Node.js · Webhook verification</span>
+              <button class="code-copy" onclick="copyCode(this)">
+                <svg viewBox="0 0 14 14" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M2 10V3a1 1 0 0 1 1-1h7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Copy
+              </button>
+            </div>
+            <div class="code-body">
+<pre><span class="ck">const</span> crypto = <span class="cf">require</span>(<span class="cs">'crypto'</span>);
+
+<span class="ck">function</span> <span class="cf">verifySignature</span>(payload, signature, secret) {
+  <span class="ck">const</span> expected = crypto
+    .<span class="cf">createHmac</span>(<span class="cs">'sha256'</span>, secret)
+    .<span class="cf">update</span>(payload)
+    .<span class="cf">digest</span>(<span class="cs">'hex'</span>);
+  <span class="ck">return</span> crypto.<span class="cf">timingSafeEqual</span>(
+    Buffer.<span class="cf">from</span>(expected),
+    Buffer.<span class="cf">from</span>(signature)
+  );
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- SDKS -->
+        <section class="doc-section" id="sdks">
+          <div class="section-eyebrow">Integrations</div>
+          <h2>SDKs <span style="font-size:12px;font-family:var(--ff-body);font-weight:400;color:var(--text-dim);vertical-align:middle;margin-left:8px;">Beta</span></h2>
+          <p>Official Scales AI SDKs are in beta. They wrap the REST API with typed clients, automatic retries, and streaming helpers.</p>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#F0C060" stroke-width="1.2"/><path d="M7 10l2 2 4-4" stroke="#F0C060" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feature-name">JavaScript / Node.js</div>
+              <div class="feature-desc"><code>npm install @scalesai/sdk</code> — Full platform and Chikoro support. TypeScript types included.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#5AE68A" stroke-width="1.2"/><path d="M7 10l2 2 4-4" stroke="#5AE68A" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feature-name">Python</div>
+              <div class="feature-desc"><code>pip install scalesai</code> — Async-first client. Ideal for data pipelines and analytics integrations.</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#9090C8" stroke-width="1.2"/><path d="M10 13V7M13 10H7" stroke="#9090C8" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feature-name">PHP</div>
+              <div class="feature-desc">Coming soon. Contact us if PHP is a priority for your integration — we can provide early access.</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- FAQ -->
+        <section class="doc-section" id="faq">
+          <div class="section-eyebrow">Support</div>
+          <h2>FAQ</h2>
+
+          <h3>How do I get an API key?</h3>
+          <p>Scales AI is currently in controlled access. <a href="contact.html" style="color:var(--chrome-3);">Contact us</a> with your use case and organisation details and we will get you set up.</p>
+
+          <h3>What currencies and billing does Scales AI support?</h3>
+          <p>We bill in USD and support Zimbabwean ZiG, South African Rand, and USD via EcoCash, Mukuru, and bank transfer. Mobile money integrations are available for qualifying plans.</p>
+
+          <h3>Can Chikoro AI work without internet?</h3>
+          <p>Yes. Chikoro's core lesson content and tutoring engine can be cached for offline use via the progressive web app. The API requires connectivity, but the student-facing app is designed for low-bandwidth and intermittent connectivity environments.</p>
+
+          <h3>Is there a free tier?</h3>
+          <p>Schools and non-profit education organisations may qualify for free or subsidised access to Chikoro AI. Contact us to apply.</p>
+
+          <h3>Where is data stored?</h3>
+          <p>Data is stored on infrastructure within Africa by default. Enterprise customers may request on-premise deployment for full data sovereignty.</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- CHANGELOG -->
+        <section class="doc-section" id="changelog">
+          <div class="section-eyebrow">Support</div>
+          <h2>Changelog</h2>
+
+          <h3>v1.2.0 — May 2026</h3>
+          <p>Streaming support added to <code>/v1/platform/query</code> via server-sent events. Chikoro session API now supports language parameter. USSD session handling improved with 30% latency reduction. SDK beta published for JavaScript and Python.</p>
+
+          <h3>v1.1.0 — March 2026</h3>
+          <p>WhatsApp integration released. Webhook signature verification added. Chikoro progress API expanded with learning gap analysis data. Added <code>scales-1-lite</code> model variant for low-latency use cases.</p>
+
+          <h3>v1.0.0 — January 2026</h3>
+          <p>Initial API release. Chikoro session and progress endpoints. Platform query and workflow trigger endpoints. API key authentication with live and test environments.</p>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- TABLE OF CONTENTS (right rail) -->
+    <aside class="doc-toc">
+      <div class="toc-label">On this page</div>
+      <a href="#overview" class="toc-link active">Overview</a>
+      <a href="#quickstart" class="toc-link">Quickstart</a>
+      <a href="#authentication" class="toc-link">Authentication</a>
+      <a href="#chikoro" class="toc-link">Chikoro AI</a>
+      <a href="#platform" class="toc-link">Scales Platform</a>
+      <a href="#health" class="toc-link">Scales Health</a>
+      <a href="#api-overview" class="toc-link">API Overview</a>
+      <a href="#errors" class="toc-link">Errors</a>
+      <a href="#rate-limits" class="toc-link">Rate Limits</a>
+      <a href="#whatsapp" class="toc-link">WhatsApp/USSD</a>
+      <a href="#webhooks" class="toc-link">Webhooks</a>
+      <a href="#sdks" class="toc-link">SDKs</a>
+      <a href="#faq" class="toc-link">FAQ</a>
+      <a href="#changelog" class="toc-link">Changelog</a>
+    </aside>
+
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* Scroll progress bar */
+    const bar = document.createElement('div');
+    Object.assign(bar.style, {
+      position: 'fixed', top: '0', left: '0', height: '2px', width: '0%',
+      background: 'linear-gradient(90deg, #3A3A70, #9090C8, #D8D8EE)',
+      zIndex: '9999', transition: 'width 0.08s linear', pointerEvents: 'none',
+    });
+    document.body.appendChild(bar);
+    window.addEventListener('scroll', () => {
+      bar.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
+    }, { passive: true });
+
+    /* Sidebar active link tracking */
+    const sections = document.querySelectorAll('.doc-section');
+    const sideLinks = document.querySelectorAll('.sidebar-link');
+    const tocLinks  = document.querySelectorAll('.toc-link');
+
+    const navH = 70;
+
+    function updateActive() {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - navH - 20) {
+          current = sec.id;
+        }
+      });
+
+      sideLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href === '#' + current) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      tocLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href === '#' + current) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+
+    /* Copy code button */
+    window.copyCode = function(btn) {
+      const block = btn.closest('.code-block');
+      const pre   = block.querySelector('pre');
+      const text  = pre.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<svg viewBox="0 0 14 14" fill="none" width="12" height="12"><path d="M3 8l3 3 6-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied`;
+        btn.style.color = 'var(--accent-green)';
+        setTimeout(() => { btn.innerHTML = orig; btn.style.color = ''; }, 2000);
+      });
+    };
+
+    /* Search (simple highlight) */
+    const searchInput = document.querySelector('.doc-search input');
+    if (searchInput) {
+      searchInput.addEventListener('input', e => {
+        const q = e.target.value.toLowerCase().trim();
+        if (!q) return;
+        const found = Array.from(document.querySelectorAll('.doc-section')).find(sec =>
+          sec.textContent.toLowerCase().includes(q)
+        );
+        if (found) {
+          found.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    /* Logo glitch */
+    const gStyle = document.createElement('style');
+    gStyle.textContent = `
+      @keyframes glitch { 0%{text-shadow:none;} 25%{text-shadow:-2px 0 #6060A0;letter-spacing:0.08em;} 50%{text-shadow:2px 0 #B8B8DC;letter-spacing:0.03em;} 75%{text-shadow:-1px 0 #6060A0;} 100%{text-shadow:none;letter-spacing:0.05em;} }
+      .glitching{animation:glitch 0.35s steps(2) forwards;}
+    `;
+    document.head.appendChild(gStyle);
+    const logo = document.querySelector('.nav-logo');
+    if (logo) {
+      logo.addEventListener('mouseenter', () => {
+        logo.classList.add('glitching');
+        setTimeout(() => logo.classList.remove('glitching'), 350);
+      });
+    }
+
+    /* Reveal on scroll */
+    const revStyle = document.createElement('style');
+    revStyle.textContent = `.reveal{opacity:0;transform:translateY(16px);transition:opacity 0.6s ease,transform 0.6s ease;}.reveal.visible{opacity:1;transform:translateY(0);}`;
+    document.head.appendChild(revStyle);
+    document.querySelectorAll('.doc-section h2, .feature-card, .endpoint, .callout, .step-item').forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 5 * 0.07) + 's';
+    });
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    /* Custom cursor */
+    const dot  = document.createElement('div');
+    const ring = document.createElement('div');
+    Object.assign(dot.style, { position:'fixed', width:'6px', height:'6px', borderRadius:'50%', background:'#B8B8DC', pointerEvents:'none', zIndex:'9998', transform:'translate(-50%,-50%)' });
+    Object.assign(ring.style, { position:'fixed', width:'28px', height:'28px', borderRadius:'50%', border:'1px solid rgba(144,144,200,0.45)', pointerEvents:'none', zIndex:'9997', transform:'translate(-50%,-50%)', transition:'width 0.2s,height 0.2s,border-color 0.2s' });
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    let mx = -99, my = -99, rx = -99, ry = -99;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+    (function lag() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(lag); })();
+    document.querySelectorAll('a, button, .feature-card, .endpoint, .sidebar-link').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.width = ring.style.height = '44px'; ring.style.borderColor = 'rgba(144,144,200,0.85)'; });
+      el.addEventListener('mouseleave', () => { ring.style.width = ring.style.height = '28px'; ring.style.borderColor = 'rgba(144,144,200,0.45)'; });
+    });
+
+  })();
+  </script>
+
+</body>
+</html>
