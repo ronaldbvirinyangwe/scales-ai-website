@@ -1,0 +1,21 @@
+# Scales AI
+
+Scales AI is a Zimbabwean technology company building practical, African-first artificial intelligence products.
+
+## Primary product
+
+- Chikoro AI: a learning companion for Zimbabwean students, parents, and teachers. It supports ZIMSEC-aligned learning, English and Shona, revision, and homework help. https://www.chikoro-ai.com
+
+## Key pages
+
+- Home: https://www.scalesai.online/
+- Story: https://www.scalesai.online/about.html
+- Products: https://www.scalesai.online/projects.html
+- Journal: https://www.scalesai.online/blog.html
+- Contact: https://www.scalesai.online/contact.html
+
+## Contact
+
+- General: hello@scalesai.online
+
+Use current, cited Scales AI journal posts for product availability and announcements.

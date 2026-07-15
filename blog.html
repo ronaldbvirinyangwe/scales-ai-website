@@ -7,9 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<meta name="apple-mobile-web-app-title" content="Scales AI" />
 <link rel="manifest" href="/site.webmanifest" />
-  <title>Scales AI — Blog & Product Updates</title>
+  <meta name="description" content="Notes, product updates and stories from Scales AI.">
+  <link rel="canonical" href="https://www.scalesai.online/blog.html">
+  <meta property="og:title" content="Journal | Scales AI">
+  <meta property="og:description" content="Product updates, technical insights, and stories from Scales AI.">
+  <meta property="og:type" content="website">
+  <title>Journal | Scales AI</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -364,6 +369,8 @@
       footer { flex-direction: column; align-items: flex-start; }
     }
   </style>
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/journal.css">
 </head>
 <body>
 
@@ -373,12 +380,9 @@
       Scales AI
     </a>
     <ul class="nav-links">
-      <li><a href="index.html#projects">Projects</a></li>
-      <li><a href="index.html#mission">Mission</a></li>
-      <li><a href="blog.html" class="active">Blog</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="index.html">Home</a></li><li><a href="projects.html">Products</a></li><li><a href="about.html">Story</a></li><li><a href="blog.html" class="active">Journal</a></li><li><a href="documentation.html">Docs</a></li>
     </ul>
-    <a href="contact.html" class="nav-cta">Get in touch</a>
+    <a href="contact.html" class="nav-cta">Talk to us</a>
   </nav>
 
   <!-- BLOG HERO -->
@@ -428,17 +432,18 @@
     </div>
      <ul class="footer-links">
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="#mission">Mission</a></li>
+      <li><a href="about.html">Story</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="documentation.html">Documentation</a></li>
       <li><a href="blog.html">Blog</a></li>
     </ul>
   </footer>
-  </footer>
 
+  <script src="/assets/journal.js"></script>
   <script>
   (function () {
     'use strict';
+    if (window.__scalesJournal) return;
 
     /* ── 1. GLOBAL UI SETUP ───────────────────────────── */
     const bar = document.createElement('div');
@@ -602,6 +607,7 @@
 
   })();
   </script>
+  <script src="/assets/site-shell.js"></script>
 
 </body>
 </html>

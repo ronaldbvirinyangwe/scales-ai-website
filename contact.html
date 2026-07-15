@@ -7,9 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<meta name="apple-mobile-web-app-title" content="Scales AI" />
 <link rel="manifest" href="/site.webmanifest" />
-  <title>Contact — Scales AI</title>
+  <meta name="description" content="Partner with Scales AI to build intelligence for Africa.">
+  <link rel="canonical" href="https://www.scalesai.online/contact.html">
+  <meta property="og:title" content="Talk to Us | Scales AI">
+  <meta property="og:description" content="Partner with Scales AI to build practical intelligence for Africa.">
+  <meta property="og:type" content="website">
+  <title>Talk to Us | Scales AI</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -786,6 +791,7 @@
       .form-submit-row { flex-direction: column; align-items: flex-start; }
     }
   </style>
+<link rel="stylesheet" href="/assets/site-shell.css">
 </head>
 <body>
 
@@ -796,13 +802,10 @@
     </a>
 
     <ul class="nav-links">
-      <li><a href="about.html">About</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="index.html#mission">Mission</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="index.html">Home</a></li><li><a href="projects.html">Products</a></li><li><a href="about.html">Story</a></li><li><a href="blog.html">Journal</a></li><li><a href="documentation.html">Docs</a></li>
     </ul>
 
-    <a href="#contact-form" class="nav-cta">Send a message</a>
+    <a href="#contact-form" class="nav-cta">Start a conversation</a>
   </nav>
 
 
@@ -1012,7 +1015,7 @@
         </div>
         <div class="card-name">Try Chikoro AI</div>
         <p class="card-desc">Ready to see our education platform in action? Get access and explore AI-powered learning built for African students.</p>
-        <a href="#" class="card-link">
+        <a href="https://www.chikoro-ai.com" class="card-link">
           Access Chikoro
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -1067,18 +1070,18 @@
     <ul class="footer-links">
       <li><a href="about.html">About</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="#mission">Mission</a></li>
+      <li><a href="about.html">Story</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="documentation.html">Documentation</a></li>
       <li><a href="blog.html">Blog</a></li>
     </ul>
   </footer>
-  </footer>
 
-
+  <script src="/assets/site-shell.js"></script>
   <script>
   (function () {
     'use strict';
+    if (window.__scalesShell) return;
 
     /* ── 1. SCROLL PROGRESS BAR ───────────────────────── */
     const bar = document.createElement('div');
